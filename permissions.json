@@ -1,0 +1,34 @@
+{
+  "about": "What each skill has an agent read, write and run. Declared by the author, not enforced by anything: compare it with the files, which are short. No skill tells an agent to ignore its rules, to send anything anywhere, or to edit its own instruction file.",
+  "skills": {
+    "itacate-okf": {
+      "reads": ["~/.okf/", "<project>/okf/"],
+      "writes": ["~/.okf/", "<project>/okf/"],
+      "commands": ["python3 ~/.okf/bin/okf-gen", "python3 ~/.okf/tools/okf-check/okf-check", "python3 ~/.okf/bin/okf-commit", "git (inside ~/.okf)", "scripts/okf-init --doctor (reads only)"],
+      "person_runs": ["scripts/okf-init (creates ~/.okf; never overwrites an existing file)"],
+      "network": "none; okf-commit fetches and pushes only if the person added a git remote to ~/.okf",
+      "edits_agent_instructions": false
+    },
+    "itacate-grill": {
+      "reads": ["~/.okf/", "<project>/okf/", "files and web pages the plan under discussion names"],
+      "writes": ["~/.okf/", "<project>/okf/", "the partner document named in the project's bindings"],
+      "commands": [],
+      "network": "only what the agent's own research tools use",
+      "edits_agent_instructions": false
+    },
+    "itacate-handoff": {
+      "reads": ["the current conversation", "<project>/okf/"],
+      "writes": ["<project>/okf/", "~/.okf/", "one handoff file in /tmp"],
+      "commands": [],
+      "network": "none",
+      "edits_agent_instructions": false
+    },
+    "itacate-second-opinion": {
+      "reads": ["the plan file", "~/.okf/methods/second-opinion.md"],
+      "writes": ["a copy of the plan in a scratch folder, when the plan exists only in chat"],
+      "commands": ["starts one subagent with a clean context"],
+      "network": "none",
+      "edits_agent_instructions": false
+    }
+  }
+}

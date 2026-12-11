@@ -5,21 +5,45 @@ every session and writes as it works: what is true now, how work gets done, what
 went wrong and why. One index line per file; a file is opened only when the task
 touches it. Scripts keep it clean, so the agent writes without asking.
 
-Version 0.2.0. See [CHANGELOG.md](CHANGELOG.md).
+Version 0.2.1. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
 Needs Node.js 22.20 or later (for the open `skills` installer), Python 3 and git.
 
-```sh
-npx skills add JPYeverino/itacate -g
-```
-
-The installer asks which agents to install to. To name them:
+**See what is in it, install nothing:**
 
 ```sh
-npx skills add JPYeverino/itacate -g -a claude-code -a grok -a codex -a antigravity
+npx skills add JPYeverino/itacate@v0.2.1 --list
 ```
+
+**Try it first in a throwaway folder** (no `-g`, so it only lands in that folder):
+
+```sh
+mkdir /tmp/itacate-trial && cd /tmp/itacate-trial
+npx skills add JPYeverino/itacate@v0.2.1 --skill '*' -a claude-code -y
+```
+
+**Install for all your projects**, pinned to this release. At a terminal the
+installer asks which agents and skills; an agent, CI job or script has no
+terminal to answer with, so name them and add `-y`:
+
+```sh
+npx skills add JPYeverino/itacate@v0.2.1 -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
+```
+
+Replace the `-a` names with your agent's. Without `--skill`, `-a` and `-y` the
+installer stops at a picker and installs nothing when no terminal is attached.
+
+**Check that what you got is what was released:**
+
+```sh
+git clone --depth 1 --branch v0.2.1 https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
+```
+
+**Muse:** the installer has no Muse target. Muse reports that it reads skills from
+`~/workspace/custom-skills/<name>/SKILL.md`; we have not run this ourselves. After
+the clone above: `cp -R skills/* ~/workspace/custom-skills/`. Repeat to update.
 
 ## Set up (you run this, not your agent)
 
@@ -70,11 +94,37 @@ Skills in the bundle:
 Agents not listed: the installer supports about 80; see its
 [agent table](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
 
+## Trust model
+
+A skill is instructions your agent follows with your permissions, plus scripts.
+Owning the repository does not make it safe to follow, so:
+
+- [`permissions.json`](permissions.json) declares, per skill, what it reads,
+  writes and runs. Nothing enforces it; it is there to compare with the files.
+- The skills tell the agent to keep notes in `~/.okf` and a project's `okf/`,
+  to interview you about a plan, to write a handoff file, and to start a
+  reviewer with a clean context. That is all.
+- They never tell the agent to ignore its rules or yours, to send your context
+  anywhere, to run a downloaded script on its own, or to edit its instruction file.
+- An agent that refuses to install this until you approve is doing its job.
+
+## Uninstall
+
+```sh
+npx skills remove -g itacate-okf itacate-grill itacate-handoff itacate-second-opinion
+```
+
+`~/.okf` and each project's `okf/` are your notes; removing the skills leaves
+them. Delete them yourself if you want them gone, and remove the pasted lines
+from your agent's instruction file.
+
 ## Update
 
 ```sh
 npx skills update -g
 ```
+
+A pinned install stays on its tag; install the new tag to move.
 
 Then run `okf-init` again. It updates the files you have not changed, keeps the ones you
 have, and lists them with exit code 3 so you can compare. `okf-init --doctor`

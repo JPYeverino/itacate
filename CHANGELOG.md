@@ -3,6 +3,15 @@
 For people who installed the bundle. A **Breaking** entry carries an
 **Action required** line with the exact step to run.
 
+## 0.2.1
+
+### Added
+- `permissions.json`: what each skill reads, writes and runs.
+- `SHA256SUMS`, and README commands pinned to the release tag.
+- README: list without installing, throwaway-folder trial, a command that runs
+  with no terminal, a manual path for Muse, the trust model, uninstall.
+- An issue form and `closed-issues.md`.
+
 ## 0.2.0
 
 ### Breaking
