@@ -172,7 +172,9 @@ def publish(message, files):
             if git("diff", "--cached", "--quiet", cwd=wt, check=False).returncode:
                 git("commit", "--quiet", "--amend", "--no-edit", cwd=wt)
 
-            check = subprocess.run([str(wt / "tools/okf-check/okf-check"), str(wt)], capture_output=True, text=True)
+            # The checker is this checkout's copy, not the one just fetched: nothing
+            # that arrives from the remote is executed.
+            check = subprocess.run([str(BIN.parent / "tools/okf-check/okf-check"), str(wt)], capture_output=True, text=True)
             if check.returncode:
                 raise Fail("okf-check failed; nothing pushed:\n" + check.stdout.strip())
 

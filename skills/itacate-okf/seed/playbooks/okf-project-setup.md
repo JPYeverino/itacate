@@ -32,9 +32,10 @@ pass `okf-check`.
 2. Create `okf/glossary.md` (`type: Glossary`) for domain types and words not
    in `~/.okf/glossary.md`, one line each: `- **term** — definition`.
 3. Create `okf/log.md` with a `# Log` heading; one line per file change.
-4. Put a pointer to `okf/index.md` in the instruction file the agent loads for
-   this repo (`AGENTS.md`, or the agent's own), as an import where the agent
-   supports one (`@okf/index.md`).
+4. Show the person the one line that points to `okf/index.md` (an import where
+   their agent supports one: `@okf/index.md`) and name the instruction file it
+   belongs in (`AGENTS.md`, or the agent's own). The person adds it; the agent
+   does not edit instruction files.
 5. Run `~/.okf/tools/okf-check/okf-check okf`; it must print `OK`.
 
 `decisions/` and concept folders appear when their first file does.

@@ -3,6 +3,23 @@
 For people who installed the bundle. A **Breaking** entry carries an
 **Action required** line with the exact step to run.
 
+## 0.2.2
+
+From Snyk's audit of `itacate-okf` on skills.sh (E004, W013).
+
+### Fixed
+- `okf-commit` ran the `okf-check` copy it had just fetched from the remote. It
+  now runs the copy already on the machine, so nothing fetched is executed.
+  **Action required:** existing installs keep their old `~/.okf/bin/okf-commit`;
+  rerun `scripts/okf-init` (it reports the file if you changed it).
+- The project-setup playbook told the agent to add a line to the repo's
+  instruction file, against `permissions.json`. The agent now shows the line and
+  the person adds it.
+
+### Changed
+- `itacate-okf` states that nothing is pushed without a remote the person added,
+  and that the agent reports each push.
+
 ## 0.2.1
 
 ### Added

@@ -6,7 +6,7 @@ description: How to read and write OKF, a typed markdown memory in ~/.okf (and o
 # itacate-okf
 
 OKF states what is true now: how work gets done, what exists, what went wrong
-and why. Agents write it without asking; the user owns it. One concept per
+and why. The user owns it; agents keep it current as they work. One concept per
 file, each with a `type`, each listed in an index by one line. A session reads
 the index and opens a file only when the task touches it.
 
@@ -32,6 +32,9 @@ paste into their agent's instruction file.
 - Never edit `log.md` or the lines between `okf-gen` markers in an index.
 
 ## After a write to ~/.okf
+
+Nothing leaves the machine unless the person added a git remote to `~/.okf`
+themselves; `okf-init` never adds one. With a remote, say what was pushed.
 
 - `~/.okf` has an `origin` remote → `~/.okf/bin/okf-commit -m "<what>" <your paths>`.
 - No remote → in `~/.okf`: `bin/okf-gen`, then `tools/okf-check/okf-check .`,
