@@ -3,6 +3,17 @@
 For people who installed the bundle. A **Breaking** entry carries an
 **Action required** line with the exact step to run.
 
+## 0.2.0
+
+### Breaking
+- Setup is run by the person, not by the agent. `itacate-okf` no longer tells the
+  agent to run `okf-init` or to edit its instruction file.
+  **Action required:** none if `~/.okf` already exists. New installs: run the two
+  `okf-init` commands in the README.
+
+### Added
+- README: "What this touches" (files, commands, network).
+
 ## 0.1.0
 
 ### Added

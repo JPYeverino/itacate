@@ -1,6 +1,6 @@
 ---
 name: itacate-okf
-description: Sets up and maintains OKF, a typed markdown memory in ~/.okf (and okf/ in each project) that the agent loads every session and writes as it works. Use when the user says "set up OKF", asks for agent memory or a knowledge base that persists across sessions, when ~/.okf is missing or broken, or before the first write to any okf/ folder in a session.
+description: How to read and write OKF, a typed markdown memory in ~/.okf (and okf/ in each project). Use before the first write to any okf/ folder in a session, when the user asks about OKF or agent memory that persists across sessions, or when ~/.okf is missing and the user needs the setup command.
 ---
 
 # itacate-okf
@@ -10,17 +10,19 @@ and why. Agents write it without asking; the user owns it. One concept per
 file, each with a `type`, each listed in an index by one line. A session reads
 the index and opens a file only when the task touches it.
 
-## Set up (first time, or after an update)
+## Setup belongs to the person
 
-1. Run `python3 scripts/okf-init` from this skill's folder. It creates `~/.okf`
-   from `seed/`, never overwrites a file that is already there, and prints what
-   it did. Exit 3 means it kept files the user had changed: show the list.
-2. Show the user the lines in `entry-point.md` and, with their OK, add them to
-   the instruction file this agent loads in every session (`AGENTS.md`,
-   `CLAUDE.md` or the agent's own). Without those lines the memory never loads.
-   If this agent cannot import a file with `@`, write the path as plain text
-   and read `~/.okf/index.md` at the start of each session.
-3. Run `python3 scripts/okf-init --doctor`. It must end with `OK`.
+This skill does not set anything up by itself. Setup is one command the person
+runs, described in the bundle's README: `scripts/okf-init` in this folder, first
+with `--dry-run`. It creates `~/.okf` and prints a few lines for the person to
+paste into their agent's instruction file.
+
+- `~/.okf` is missing → say so and point the person to that command. Run it only
+  when they ask you to, and show them the `--dry-run` output first.
+- Never add or change lines in an instruction file (`AGENTS.md`, `CLAUDE.md` or
+  the agent's own). Show the lines in `entry-point.md`; the person pastes them.
+- Asked whether the setup is healthy → `scripts/okf-init --doctor` only reads and
+  reports.
 
 ## Writing
 
@@ -42,6 +44,5 @@ Follow `~/.okf/playbooks/okf-project-setup.md`.
 
 ## Limits to state honestly
 
-- Nothing runs `okf-check` on its own. If this agent supports hooks, offer to
-  wire `~/.okf/tools/okf-check/okf-check --hook` after file writes.
+- Nothing runs `okf-check` on its own; run it after each write.
 - Do not edit this skill's folder; an update replaces it.
