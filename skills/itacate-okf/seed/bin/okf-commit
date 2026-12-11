@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""okf-commit — publish the files a session wrote in ~/.okf to origin/main.
+
+Usage:
+  okf-commit -m MESSAGE PATH...
+
+Run after every write to ~/.okf, naming only the files this session wrote,
+added or deleted (a directory means every file under it). Many sessions on
+several machines share one ~/.okf, so the commit never happens in that
+checkout:
+
+  1. Take a lock, so sessions on this machine publish one at a time.
+  2. Copy the named paths into a throwaway worktree based on ~/.okf's HEAD,
+     the version the session edited, and commit them there. Files other
+     sessions are still writing never enter the commit.
+  3. Rebase onto origin/main, regenerate log.md and the indexes (bin/okf-gen),
+     run okf-check, push. A rejected push repeats this step on the newer main.
+  4. Fast-forward ~/.okf so every session here reads the result.
+
+Generated files (log.md, marked indexes) are never published from ~/.okf;
+okf-gen rewrites them. Two sessions editing the same lines of one file is a
+real conflict: okf-commit stops, pushes nothing, and says which file.
+
+OKF_HOME overrides ~/.okf (used by the tests).
+"""
+import argparse
+import os
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+HOME = Path(os.environ.get("OKF_HOME", Path.home() / ".okf")).expanduser().resolve()
+BIN = Path(__file__).resolve().parent
+PUSH_ATTEMPTS = 6
+LOCK_WAIT_SECONDS = 180
+
+
+class Fail(Exception):
+    pass
+
+
+def git(*args, cwd=HOME, check=True):
+    r = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True)
+    if check and r.returncode:
+        raise Fail(f"git {' '.join(args)}: {(r.stderr or r.stdout).strip()}")
+    return r
+
+
+def say(msg):
+    print(f"okf-commit: {msg}", file=sys.stderr)
+
+
+class Lock:
+    """mkdir lock in the shared git dir, with a pid so a dead holder is detected."""
+
+    def __init__(self):
+        common = git("rev-parse", "--git-common-dir").stdout.strip()
+        self.dir = (HOME / common).resolve() / "okf-commit.lock"
+
+    def __enter__(self):
+        deadline = time.time() + LOCK_WAIT_SECONDS
+        while True:
+            try:
+                self.dir.mkdir()
+                (self.dir / "pid").write_text(str(os.getpid()))
+                return self
+            except FileExistsError:
+                if self._stale():
+                    shutil.rmtree(self.dir, ignore_errors=True)
+                    continue
+                if time.time() > deadline:
+                    raise Fail(f"another okf-commit holds {self.dir} for over {LOCK_WAIT_SECONDS}s")
+                time.sleep(0.2 + random.random() * 0.3)
+
+    def _stale(self):
+        try:
+            pid = int((self.dir / "pid").read_text())
+        except (OSError, ValueError):
+            # Holder may be between mkdir and writing its pid; stale only if old.
+            try:
+                return time.time() - self.dir.stat().st_mtime > 10
+            except OSError:
+                return False
+        try:
+            os.kill(pid, 0)
+            return False
+        except ProcessLookupError:
+            return True
+        except PermissionError:
+            return False
+
+    def __exit__(self, *exc):
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+
+def generated(root):
+    out = subprocess.run([str(BIN / "okf-gen"), "--list", str(root)], capture_output=True, text=True)
+    if out.returncode:
+        raise Fail(f"okf-gen --list: {out.stderr.strip()}")
+    return set(out.stdout.split())
+
+
+def expand(paths):
+    """Named paths (absolute, or relative to ~/.okf) → repo-relative files.
+    A path that no longer exists is a deletion."""
+    files = []
+    for raw in paths:
+        p = Path(raw).expanduser()
+        p = (p if p.is_absolute() else HOME / p).resolve()
+        if HOME not in p.parents:
+            raise Fail(f"{raw} is not inside {HOME}")
+        if p.is_dir():
+            files += [f.relative_to(HOME).as_posix() for f in sorted(p.rglob("*")) if f.is_file()]
+            # Files deleted from that directory are still tracked in HEAD.
+            rel = p.relative_to(HOME).as_posix()
+            tracked = git("ls-files", "--", rel).stdout.split()
+            files += [t for t in tracked if not (HOME / t).exists()]
+        else:
+            files.append(p.relative_to(HOME).as_posix())
+    return sorted(set(files))
+
+
+def publish(message, files):
+    tmp = Path(tempfile.mkdtemp(prefix="okf-commit."))
+    wt = tmp / ".okf"  # okf-check finds the OKF root by this directory name
+    try:
+        base = git("rev-parse", "HEAD").stdout.strip()
+        git("worktree", "add", "--detach", "--quiet", str(wt), base)
+        skip = generated(wt)
+        ignored = [f for f in files if f in skip]
+        files = [f for f in files if f not in skip]
+        if ignored:
+            say(f"not publishing generated {', '.join(ignored)} (okf-gen rewrites them)")
+        if not files:
+            say("nothing to publish")
+            return 0
+
+        snapshot = {}
+        for rel in files:
+            src, dst = HOME / rel, wt / rel
+            if src.exists():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+                snapshot[rel] = src.read_bytes()
+            else:
+                dst.unlink(missing_ok=True)
+                snapshot[rel] = None
+        git("add", "-A", "--", *files, cwd=wt)
+        if not git("diff", "--cached", "--quiet", cwd=wt, check=False).returncode:
+            say("no changes against HEAD in the named paths")
+            return 0
+        git("commit", "--quiet", "-m", message, cwd=wt)
+
+        for attempt in range(1, PUSH_ATTEMPTS + 1):
+            git("fetch", "--quiet", "origin", "main", cwd=wt)
+            r = git("rebase", "--quiet", "origin/main", cwd=wt, check=False)
+            if r.returncode:
+                conflicts = git("diff", "--name-only", "--diff-filter=U", cwd=wt, check=False).stdout.split()
+                git("rebase", "--abort", cwd=wt, check=False)
+                raise Fail("conflict with newer work on main in " + (", ".join(conflicts) or "?")
+                           + "; nothing pushed. Pull ~/.okf, redo the edit on the new text, rerun.")
+            content = git("rev-parse", "HEAD", cwd=wt).stdout.strip()
+
+            gen = subprocess.run([str(BIN / "okf-gen"), str(wt)], capture_output=True, text=True)
+            if gen.returncode:
+                raise Fail(f"okf-gen: {gen.stderr.strip()}; nothing pushed")
+            git("add", "-A", "--", *sorted(generated(wt)), cwd=wt)
+            if git("diff", "--cached", "--quiet", cwd=wt, check=False).returncode:
+                git("commit", "--quiet", "--amend", "--no-edit", cwd=wt)
+
+            check = subprocess.run([str(wt / "tools/okf-check/okf-check"), str(wt)], capture_output=True, text=True)
+            if check.returncode:
+                raise Fail("okf-check failed; nothing pushed:\n" + check.stdout.strip())
+
+            if not git("push", "--quiet", "origin", "HEAD:main", cwd=wt, check=False).returncode:
+                break
+            # Someone pushed first: drop the generated files and redo on the newer main.
+            git("reset", "--quiet", "--hard", content, cwd=wt)
+            time.sleep(random.uniform(0.2, 0.6) * attempt)
+        else:
+            raise Fail(f"push rejected {PUSH_ATTEMPTS} times; nothing pushed")
+
+        sha = git("rev-parse", "--short", "HEAD", cwd=wt).stdout.strip()
+        say(f"published {sha}: {message} ({len(files)} file{'s' * (len(files) != 1)})")
+        fast_forward(snapshot, skip)
+        return 0
+    finally:
+        git("worktree", "remove", "--force", str(wt), check=False)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def fast_forward(snapshot, skip):
+    """Bring ~/.okf up to origin/main without touching other sessions' work."""
+    if git("symbolic-ref", "--short", "-q", "HEAD", check=False).stdout.strip() != "main":
+        say(f"{HOME} is not on main; not updated")
+        return
+    git("fetch", "--quiet", "origin", "main", check=False)
+    # Generated files in ~/.okf carry nothing worth keeping.
+    dirty_gen = [g for g in skip if git("diff", "--quiet", "HEAD", "--", g, check=False).returncode]
+    if dirty_gen:
+        git("checkout", "HEAD", "--", *dirty_gen)
+    # Published files: step aside so the merge can lay down the published
+    # version — unless the session changed the file again after publishing.
+    for rel, data in snapshot.items():
+        path = HOME / rel
+        current = path.read_bytes() if path.exists() else None
+        if current != data:
+            say(f"{rel} changed again after publishing; left as is")
+            continue
+        if git("cat-file", "-e", f"HEAD:{rel}", check=False).returncode == 0:
+            git("checkout", "HEAD", "--", rel)
+        elif path.exists():
+            path.unlink()
+    r = git("merge", "--ff-only", "--quiet", "origin/main", check=False)
+    if r.returncode:
+        # Put the session's files back exactly as they were.
+        for rel, data in snapshot.items():
+            path = HOME / rel
+            if data is None:
+                path.unlink(missing_ok=True)
+            else:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+        say(f"{HOME} not fast-forwarded ({r.stderr.strip().splitlines()[0] if r.stderr.strip() else 'unknown'}); "
+            "the work is on origin/main")
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="okf-commit", description=__doc__.split("\n")[0])
+    ap.add_argument("-m", "--message", required=True)
+    ap.add_argument("paths", nargs="+")
+    a = ap.parse_args()
+    try:
+        files = expand(a.paths)
+        with Lock():
+            return publish(a.message, files)
+    except Fail as e:
+        say(str(e))
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

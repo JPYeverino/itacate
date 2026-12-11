@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""okf-check — verify the mechanically checkable OKF writing rules.
+
+Usage:
+  okf-check PATH...     audit files or whole OKF directories; exit 1 on errors
+  okf-check --hook      Claude Code PostToolUse hook: reads the tool call on
+                        stdin, checks the written file if it is inside an OKF,
+                        exit 2 with errors on stderr so the agent fixes them
+
+Rules: ~/.okf/rules/okf-writing.md
+"""
+import datetime
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT_INDEX_MAX_LINES = 150
+LOG_MAX_AGE_DAYS = 60
+
+# Not OKF concepts: skills and tools have their own formats; repo files.
+EXCLUDED_DIRS = {"skills", "tools", "bin", ".git", "node_modules"}
+EXCLUDED_ROOT_FILES = {"README.md", "AGENTS.md", "CLAUDE.md"}
+
+STORY_PHRASES = [
+    "we discovered", "we found", "we realized", "we realised", "we decided",
+    "we noticed", "turned out", "first used", "then we",
+    "observed in first", "back then", "ended up", "it was decided",
+    "originally", "used to be", "months ago", "weeks ago",
+    "correction of", "correction (",
+]
+STORY_RE = re.compile(r"\b(" + "|".join(re.escape(p) for p in STORY_PHRASES) + r")\b", re.I)
+
+LOG_LINE_RE = re.compile(
+    r"^(?:- )?(\d{4}-\d{2}-\d{2}) · (added|modified|deleted) · (\S+)$"
+)
+DECISION_MAX_BODY_LINES = 6
+DECISION_NAME_RE = re.compile(r"^\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
+LINK_RE = re.compile(r"\]\(([^)#\s]+)")
+GLOSSARY_TERM_RE = re.compile(r"^\s*[-*] \*\*([^*]+)\*\*")
+GLOBAL_OKF = Path.home() / ".okf"
+
+
+def known_types(root: Path):
+    """Terms defined in the global glossary plus this OKF's own glossary."""
+    terms = set()
+    for glossary in {GLOBAL_OKF / "glossary.md", root / "glossary.md"}:
+        if glossary.exists():
+            for line in glossary.read_text(errors="replace").splitlines():
+                m = GLOSSARY_TERM_RE.match(line)
+                if m:
+                    terms.add(m.group(1).strip().lower())
+    return terms
+
+
+def generated(root: Path) -> bool:
+    """True when bin/okf-gen owns this OKF's indexes: its root index carries the marker."""
+    index = root / "index.md"
+    return index.exists() and "<!-- okf-gen:start" in index.read_text(errors="replace")
+
+
+def okf_root(path: Path):
+    """Nearest ancestor directory named okf or .okf, or None."""
+    for parent in [path] + list(path.parents):
+        if parent.name in ("okf", ".okf") and parent.is_dir():
+            return parent
+    return None
+
+
+def is_concept_file(path: Path, root: Path) -> bool:
+    if path.suffix != ".md":
+        return False
+    rel = path.relative_to(root)
+    # Dot-directories are repo plumbing, never OKF content: an okf/ is visible
+    # by convention. Generalises the .git entry to .github and friends.
+    if any(part in EXCLUDED_DIRS or part.startswith(".") for part in rel.parts[:-1]):
+        return False
+    if len(rel.parts) == 1 and rel.name in EXCLUDED_ROOT_FILES:
+        return False
+    return True
+
+
+def split_frontmatter(text: str):
+    """Return (frontmatter_text or None, body_lines, body_start_line)."""
+    lines = text.splitlines()
+    if lines and lines[0].strip() == "---":
+        for i in range(1, len(lines)):
+            if lines[i].strip() == "---":
+                return "\n".join(lines[1:i]), lines[i + 1:], i + 2
+    return None, lines, 1
+
+
+def prose_lines(body, start):
+    """Yield (line_no, text) outside fenced code, with inline code and quotes removed."""
+    fenced = False
+    for offset, line in enumerate(body):
+        if line.strip().startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
+        cleaned = re.sub(r"`[^`]*`", "", line)
+        cleaned = re.sub(r"\"[^\"]*\"|“[^”]*”|\*[^*]+\*", "", cleaned)
+        yield start + offset, cleaned
+
+
+def list_entries_one_line(path, body, start, errors, rel):
+    """List items must not continue on an indented following line."""
+    item_line = None
+    reported = False
+    fenced = False
+    for offset, line in enumerate(body):
+        if line.strip().startswith("```"):
+            fenced = not fenced
+        if fenced:
+            item_line = None
+            continue
+        if re.match(r"^\s*[-*] ", line):
+            item_line, reported = start + offset, False
+        elif item_line and line.startswith((" ", "\t")) and line.strip():
+            if not reported:
+                errors.append(f"{rel}:{item_line} — entry runs past one line")
+                reported = True
+        else:
+            item_line = None
+
+
+def linked_targets(root: Path):
+    """Every file linked from any index.md in this OKF."""
+    targets = set()
+    for index in root.rglob("index.md"):
+        if not is_concept_file(index, root):
+            continue
+        for link in LINK_RE.findall(index.read_text(errors="replace")):
+            targets.add((index.parent / link).resolve())
+    return targets
+
+
+def check_file(path: Path, root: Path, errors, linked=None):
+    rel = path.relative_to(root)
+    text = path.read_text(errors="replace")
+    front, body, start = split_frontmatter(text)
+
+    if path.name != "log.md":
+        m = re.search(r"^type:\s*(.+?)\s*$", front or "", re.M)
+        if not m:
+            errors.append(f"{rel}:1 — missing `type` in frontmatter")
+        else:
+            type_name = m.group(1).strip().strip("'\"")
+            if type_name.lower() not in known_types(root):
+                errors.append(f"{rel}:1 — type `{type_name}` not defined in a glossary")
+            if type_name.lower() == "rule" and not re.search(r"^enforced-by:\s*\S", front, re.M):
+                errors.append(f"{rel}:1 — Rule needs `enforced-by` (a check's path, or judgment)")
+
+    if path.name not in ("log.md",):
+        for line_no, line in prose_lines(body, start):
+            m = STORY_RE.search(line)
+            if m:
+                errors.append(f'{rel}:{line_no} — story phrase "{m.group(1)}"')
+
+    if path.name in ("index.md", "glossary.md"):
+        list_entries_one_line(path, body, start, errors, rel)
+
+    if path.name == "index.md" and path.parent == root:
+        if len(text.splitlines()) > ROOT_INDEX_MAX_LINES:
+            errors.append(f"{rel} — root index over {ROOT_INDEX_MAX_LINES} lines")
+
+    if path.name == "log.md":
+        if path.parent != root:
+            errors.append(f"{rel} — log.md belongs at the OKF root only")
+        cutoff = datetime.date.today() - datetime.timedelta(days=LOG_MAX_AGE_DAYS)
+        for offset, line in enumerate(body):
+            s = line.strip()
+            if not s or s.startswith(("#", "<!--")):
+                continue
+            m = LOG_LINE_RE.match(s)
+            if not m:
+                errors.append(f"{rel}:{start + offset} — log line must be `date · added|modified|deleted · path`")
+            elif datetime.date.fromisoformat(m.group(1)) < cutoff:
+                errors.append(f"{rel}:{start + offset} — older than {LOG_MAX_AGE_DAYS} days, delete it")
+
+    if rel.parts[0] == "decisions" and path.name != "index.md":
+        if not DECISION_NAME_RE.match(path.name):
+            errors.append(f"{rel} — decision files are named NNNN-slug.md")
+        else:
+            number = path.name[:4]
+            for offset, line in enumerate(body):
+                if line.startswith("# "):
+                    if not line[2:].startswith(number):
+                        errors.append(f"{rel}:{start + offset} — heading must start with {number}")
+                    break
+            superseded = front and re.search(r"^status:\s*superseded", front, re.M)
+            text_lines = [l for l in body if l.strip() and not l.startswith("#")]
+            if not superseded and len(text_lines) > DECISION_MAX_BODY_LINES:
+                errors.append(f"{rel} — decision body is {len(text_lines)} lines; keep it to {DECISION_MAX_BODY_LINES} (move the why to a concept file)")
+
+    if generated(root):
+        # okf-gen lists every file from its summary, so listing is guaranteed;
+        # what must hold is that the summary exists and fits the index line.
+        if path.name not in ("index.md", "log.md"):
+            m = re.search(r"^summary:\s*(.*?)\s*$", front or "", re.M)
+            if not m or not m.group(1).strip("'\""):
+                errors.append(f"{rel}:1 — missing `summary` in frontmatter (okf-gen lists the file by it)")
+            elif len(m.group(1)) > 160:
+                errors.append(f"{rel}:1 — `summary` over 160 characters; it is one index line")
+    elif path.name not in ("index.md", "log.md") and not (path.parent == root and path.name == "glossary.md"):
+        if linked is None:
+            linked = linked_targets(root)
+        if path.resolve() not in linked:
+            errors.append(f"{rel} — not listed in any index")
+
+
+def run(paths):
+    errors = []
+    for raw in paths:
+        path = Path(raw).expanduser().resolve()
+        root = okf_root(path if path.is_dir() else path.parent)
+        if root is None:
+            continue
+        if path.is_dir():
+            linked = linked_targets(root)
+            for p in sorted(path.rglob("*.md")):
+                if is_concept_file(p, root):
+                    check_file(p, root, errors, linked)
+        elif path.exists() and is_concept_file(path, root):
+            check_file(path, root, errors)
+    return errors
+
+
+def main():
+    args = sys.argv[1:]
+    if args == ["--hook"]:
+        try:
+            event = json.load(sys.stdin)
+        except json.JSONDecodeError:
+            return 0
+        file_path = (event.get("tool_input") or {}).get("file_path")
+        if not file_path:
+            return 0
+        errors = run([file_path])
+        if errors:
+            print("OKF rules (~/.okf/rules/okf-writing.md) — fix before moving on:", file=sys.stderr)
+            print("\n".join(errors), file=sys.stderr)
+            return 2
+        return 0
+    if not args:
+        print(__doc__.strip())
+        return 0
+    errors = run(args)
+    print("\n".join(errors) if errors else "OK")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
