@@ -3,6 +3,24 @@
 For people who installed the bundle. A **Breaking** entry carries an
 **Action required** line with the exact step to run.
 
+## 0.3.0
+
+### Breaking
+- The main edition is now in Spanish: the README, the four skills, the rules,
+  glossary, playbook and method in the seed, and what `okf-init` prints. Tags
+  `vX.Y.Z` on `main` install Spanish. English continues on the `en` branch
+  under tags `vX.Y.Z-en`.
+  **Action required:** to stay in English, install and update from the `-en`
+  tag: `npx skills add JPYeverino/itacate@v0.3.0-en -g --skill '*' -y`. If you update from
+  a plain tag and then run `okf-init`, the files in `~/.okf` that you never
+  changed are replaced by their Spanish versions; the ones you changed are kept.
+
+### Limits
+- `okf-check`'s check for storytelling phrases only knows English phrases; in a
+  Spanish OKF that one check finds nothing.
+- Type names (`Playbook`, `Method`, `Rule`, ...) and frontmatter keys stay in
+  English in both editions, because the scripts read them.
+
 ## 0.2.3
 
 ### Added
