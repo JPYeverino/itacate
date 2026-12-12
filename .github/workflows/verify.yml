@@ -1,0 +1,25 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checksums match the release
+        run: shasum -a 256 -c SHA256SUMS
+      - name: Setup in a throwaway home
+        run: |
+          export HOME="$(mktemp -d)"
+          python3 skills/itacate-okf/scripts/okf-init --dry-run
+          python3 skills/itacate-okf/scripts/okf-init
+          python3 skills/itacate-okf/scripts/okf-init
+          python3 "$HOME/.okf/bin/okf-gen" --check "$HOME/.okf"
+          python3 "$HOME/.okf/tools/okf-check/okf-check" "$HOME/.okf"
+          python3 skills/itacate-okf/scripts/okf-init --doctor

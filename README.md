@@ -6,9 +6,41 @@ trabajo, qué salió mal y por qué. Una línea de índice por archivo; un archi
 abre solo cuando la tarea lo toca. Unos scripts la mantienen limpia, así que el
 agente escribe sin preguntar.
 
-Versión 0.3.1. Ve [CHANGELOG.md](CHANGELOG.md).
+Versión 0.3.2. Ve [CHANGELOG.md](CHANGELOG.md).
 
 Esta es la edición en español, la principal. English: [README.en.md](README.en.md).
+
+## Cómo se ve
+
+Ejemplo ficticio. El índice es una línea por archivo; el agente abre un archivo
+solo cuando la tarea lo toca:
+
+```md
+## Playbooks
+- `playbooks/publicar-el-sitio-de-la-tienda.md` — build, enlace de vista previa, el dueño aprueba, producción; el DNS se queda en gris.
+- `playbooks/pedidos-de-la-semana.md` — exportar el lunes, revisar totales contra el banco, mandar el resumen.
+
+## Lessons
+- `lessons/los-enlaces-de-vista-previa-caducan.md` — un enlace de vista previa de más de un día muestra un build viejo; regenerarlo antes de enviar.
+```
+
+Y un archivo detrás de una línea — qué es cierto ahora, en palabras del dueño:
+
+```md
+---
+type: Lesson
+title: Los enlaces de vista previa caducan
+summary: un enlace de vista previa de más de un día muestra un build viejo; regenerarlo antes de enviar.
+---
+
+# Los enlaces de vista previa caducan
+
+Un enlace de vista previa muestra el build de cuando se creó. Mandar el enlace
+de ayer es mandar el sitio de ayer. Regenera el enlace en el mismo mensaje que
+pide la aprobación.
+```
+
+En la siguiente sesión, el agente ya lo sabe. Nadie lo vuelve a explicar.
 
 ## Instalar
 
@@ -18,14 +50,14 @@ Python 3 y git.
 **Ve qué trae, sin instalar nada:**
 
 ```sh
-npx skills add JPYeverino/itacate@v0.3.1 --list
+npx skills add JPYeverino/itacate@v0.3.2 --list
 ```
 
 **Pruébalo primero en una carpeta desechable** (sin `-g`, así que solo cae en esa carpeta):
 
 ```sh
 mkdir /tmp/itacate-trial && cd /tmp/itacate-trial
-npx skills add JPYeverino/itacate@v0.3.1 --skill '*' -a claude-code -y
+npx skills add JPYeverino/itacate@v0.3.2 --skill '*' -a claude-code -y
 ```
 
 **Instala para todos tus proyectos**, fijado a esta versión. En una terminal el
@@ -33,7 +65,7 @@ instalador pregunta qué agentes y qué skills; un agente, un job de CI o un scr
 no tiene terminal con la cual responder, así que nómbralos y agrega `-y`:
 
 ```sh
-npx skills add JPYeverino/itacate@v0.3.1 -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
+npx skills add JPYeverino/itacate@v0.3.2 -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
 ```
 
 Cambia los nombres de `-a` por los de tu agente. Sin `--skill`, `-a` y `-y` el
@@ -43,7 +75,7 @@ conectada.
 **Revisa que lo que recibiste es lo que se publicó:**
 
 ```sh
-git clone --depth 1 --branch v0.3.1 https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
+git clone --depth 1 --branch v0.3.2 https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
 ```
 
 ## Muse (instrucciones para el agente)
@@ -65,7 +97,7 @@ El paso 3 es como lo confirmas en el tuyo.
 
    ```sh
    rm -rf /tmp/itacate
-   git clone --depth 1 --branch v0.3.1 https://github.com/JPYeverino/itacate /tmp/itacate
+   git clone --depth 1 --branch v0.3.2 https://github.com/JPYeverino/itacate /tmp/itacate
    cd /tmp/itacate && shasum -a 256 -c SHA256SUMS
    mkdir -p ~/workspace/custom-skills
    rm -rf ~/workspace/custom-skills/itacate-*
@@ -187,6 +219,13 @@ Ser dueño del repositorio no lo hace seguro de seguir, así que:
   edite su archivo de instrucciones.
 - Un agente que se niega a instalar esto hasta que lo apruebes está haciendo su
   trabajo.
+- Estado actual de la auditoría, según la auditoría del instalador del
+  2026-12-11/12 (no se ha vuelto a correr desde entonces): Snyk marca
+  `itacate-okf` crítico (2 problemas), `itacate-grill` e
+  `itacate-second-opinion` medio, `itacate-handoff` bajo; Gen dice seguro y
+  Socket reporta 0 alertas. Espera que un agente cuidadoso se detenga y le
+  pregunte a su dueño antes de instalar; esa negativa es el camino esperado, no
+  una señal de que el paquete esté roto. Detalle: https://skills.sh/JPYeverino/itacate
 
 ## Desinstalar
 

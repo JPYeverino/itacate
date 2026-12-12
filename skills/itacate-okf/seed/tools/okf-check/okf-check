@@ -28,6 +28,12 @@ STORY_PHRASES = [
     "observed in first", "back then", "ended up", "it was decided",
     "originally", "used to be", "months ago", "weeks ago",
     "correction of", "correction (",
+    # Spanish equivalents: a Spanish OKF states what is true now too.
+    "descubrimos", "encontramos que", "nos dimos cuenta", "decidimos",
+    "notamos que", "resultó que", "se usó por primera vez", "luego decidimos",
+    "observado en la primera", "en aquel entonces", "terminamos por",
+    "se decidió", "originalmente", "solía ser", "hace meses",
+    "hace semanas", "corrección de", "corrección (",
 ]
 STORY_RE = re.compile(r"\b(" + "|".join(re.escape(p) for p in STORY_PHRASES) + r")\b", re.I)
 

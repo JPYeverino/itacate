@@ -3,6 +3,24 @@
 Para quienes instalaron el paquete. Una entrada **Incompatible** lleva una
 línea **Acción requerida** con el paso exacto que hay que correr.
 
+## 0.3.2
+
+### Agregado
+- El índice de la semilla registra el idioma de escritura como binding: el
+  OKF de la edición en español se escribe en español, el de la edición en
+  inglés en inglés. La conversación puede ser en cualquier idioma; los
+  archivos se quedan en el idioma del binding a menos que el dueño cambie la
+  línea. Un `~/.okf/index.md` existente nunca se sobrescribe, así que agrega
+  la línea a mano para adoptarlo.
+- `okf-check` también conoce las frases de relato en español; el límite de
+  0.3.0 desaparece. El comportamiento en inglés no cambia.
+- README: estado actual de la auditoría en el modelo de confianza (Snyk
+  crítico en `itacate-okf` al 2026-12-11/12) y un ejemplo ficticio de un
+  índice lleno y un archivo de lección.
+- `CONTRIBUTING.md` y un workflow de CI que revisa las sumas de verificación
+  y corre la configuración inicial en un home desechable en cada push y pull
+  request.
+
 ## 0.3.1
 
 ### Agregado

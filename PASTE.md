@@ -1,4 +1,4 @@
-# OKF, para un agente sin carpeta de skills (v0.3.1)
+# OKF, para un agente sin carpeta de skills (v0.3.2)
 
 Pega este archivo completo en un chat con tu agente y di: "Recuerda estas reglas
 y síguelas cada vez que escribas notas para mí."
