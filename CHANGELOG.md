@@ -3,6 +3,16 @@
 Para quienes instalaron el paquete. Una entrada **Incompatible** lleva una
 línea **Acción requerida** con el paso exacto que hay que correr.
 
+## 0.3.3
+
+### Corregido
+- Frases de relato en español en `okf-check`: la lista de 0.3.2 no traía las
+  formas impersonales con las que el español narra de verdad (`se descubrió
+  que`, `se encontró que`, `se observó`, `terminó siendo`, `hace unos
+  meses`, `correccion` sin acento). Ahora sale la lista completa de
+  equivalentes; el comportamiento en inglés no cambia y el OKF del autor
+  sigue pasando sin falsos positivos.
+
 ## 0.3.2
 
 ### Agregado
