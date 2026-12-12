@@ -1,53 +1,56 @@
 ---
 type: Method
-title: Second opinion on a plan
-description: Every plan gets a review by an agent that did not write it and sees only the plan, against one fixed rubric — unanswered questions, alternatives, frameworks.
-summary: every plan gets a clean-context review — unanswered questions, alternatives, the framework it uses and others; skill itacate-second-opinion.
+title: Segunda opinión sobre un plan
+description: Todo plan recibe una revisión de un agente que no lo escribió y que solo ve el plan, contra una rúbrica fija — preguntas sin responder, alternativas, marcos.
+summary: todo plan recibe una revisión con contexto limpio — preguntas sin responder, alternativas, el marco que usa y otros; skill itacate-second-opinion.
 tags: [planning, review, agents]
 timestamp: 2026-11-08T00:00:00Z
 ---
 
-# Method: second opinion on a plan
+# Método: segunda opinión sobre un plan
 
-A plan is reviewed by an agent that did not help write it. The reviewer gets
-the plan and this rubric, nothing from the conversation that produced it, so
-it reads what the plan says rather than what its authors meant. Any domain:
-marketing, software, purchases, home, health, money.
+Un plan lo revisa un agente que no ayudó a escribirlo. El revisor recibe el
+plan y esta rúbrica, nada de la conversación que lo produjo, así que lee lo
+que el plan dice y no lo que sus autores quisieron decir. Cualquier dominio:
+marketing, software, compras, casa, salud, dinero.
 
-Run it with the `itacate-second-opinion` skill.
-Triggers: a plan settles in itacate-grill; a plan file is written (the
-`plan-review-nudge` hook reminds); the operator asks.
+Córrelo con el skill `itacate-second-opinion`.
+Disparadores: un plan se asienta en itacate-grill; se escribe un archivo de
+plan (el hook `plan-review-nudge` lo recuerda); el operador lo pide.
 
-## Rubric
+## Rúbrica
 
-**1. Unanswered questions** — what the plan needs and does not say:
-- Numbers that don't add up: run the plan's own figures (sample sizes,
-  budgets, rates, dates) and say where they break.
-- Assumptions stated as facts.
-- No exit or fallback: what happens if it fails, or nothing wins.
-- Overlap with work already running.
-- Success defined by a proxy, with the real outcome unmeasured.
-- Goals with no way to measure them.
-- Mechanics of the tools involved that would skew the result.
+**1. Preguntas sin responder** — lo que el plan necesita y no dice:
+- Números que no cuadran: corre las cifras del propio plan (tamaños de
+  muestra, presupuestos, tasas, fechas) y di dónde se rompen.
+- Supuestos presentados como hechos.
+- Sin salida ni plan B: qué pasa si falla, o si nada gana.
+- Traslape con trabajo que ya está corriendo.
+- Éxito definido por un indicador indirecto, con el resultado real sin medir.
+- Metas sin forma de medirlas.
+- Mecánicas de las herramientas involucradas que sesgarían el resultado.
 
-**2. Alternatives** — other ways to reach the same goal: smaller, cheaper,
-faster to learn from, or done in a different order. Each one must fit the
-plan's constraints (budget, what is actually delivered, audience); an
-alternative that promises what the plan's owner can't deliver is out.
+**2. Alternativas** — otras formas de llegar a la misma meta: más pequeñas,
+más baratas, de las que se aprende más rápido, o hechas en otro orden. Cada
+una debe caber en las restricciones del plan (presupuesto, lo que de verdad
+se entrega, audiencia); una alternativa que promete lo que el dueño del plan
+no puede entregar queda fuera.
 
-**3. Frameworks** — name the one the plan follows, stated or not, and where
-in a larger model it sits. Then 3–5 others from that domain that would
-change the plan, each with what it would do differently here. No framework
-from a domain the plan isn't in.
+**3. Marcos** — nombra el que sigue el plan, lo diga o no, y en qué parte de
+un modelo más grande se ubica. Luego otros 3–5 de ese dominio que cambiarían
+el plan, cada uno con lo que haría distinto aquí. Ningún marco de un dominio
+en el que el plan no está.
 
-## Output
+## Salida
 
-- Three headed lists, one line per item, most consequential first.
-- Default under ~1,200 characters; the operator can ask for the long version.
-- In the language of the conversation; plain words over jargon.
-- Findings only: no praise, no summary of the plan, no rewrite of it.
-- Something not checkable from the plan (live data, a file it names) →
-  check it if reachable, otherwise mark it "unverified".
-- Review only the plan named. Other files are sources of facts, never of
-  the plan's content; if one holds a newer or different version of the
-  plan, say so as the first unanswered question and don't merge the two.
+- Tres listas con encabezado, una línea por punto, lo de más consecuencia
+  primero.
+- Por defecto menos de ~1,200 caracteres; el operador puede pedir la versión
+  larga.
+- En el idioma de la conversación; palabras llanas antes que jerga.
+- Solo hallazgos: sin elogios, sin resumen del plan, sin reescribirlo.
+- Algo que no se puede comprobar desde el plan (datos en vivo, un archivo que
+  nombra) → compruébalo si está al alcance; si no, márcalo "sin verificar".
+- Revisa solo el plan nombrado. Los demás archivos son fuentes de datos, nunca
+  del contenido del plan; si uno tiene una versión más nueva o distinta del
+  plan, dilo como la primera pregunta sin responder y no mezcles las dos.

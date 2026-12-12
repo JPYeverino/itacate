@@ -1,191 +1,206 @@
-# OKF: a memory your AI agent writes and keeps clean
+# OKF: una memoria que tu agente de IA escribe y mantiene limpia
 
-OKF is a folder of typed markdown files that your agent loads at the start of
-every session and writes as it works: what is true now, how work gets done, what
-went wrong and why. One index line per file; a file is opened only when the task
-touches it. Scripts keep it clean, so the agent writes without asking.
+OKF es una carpeta de archivos markdown con tipo que tu agente carga al inicio
+de cada sesión y escribe mientras trabaja: qué es cierto ahora, cómo se hace el
+trabajo, qué salió mal y por qué. Una línea de índice por archivo; un archivo se
+abre solo cuando la tarea lo toca. Unos scripts la mantienen limpia, así que el
+agente escribe sin preguntar.
 
-Version 0.2.3. See [CHANGELOG.md](CHANGELOG.md).
+Versión 0.3.0. Ve [CHANGELOG.md](CHANGELOG.md).
 
-## Install
+Esta es la edición en español, la principal. English: [README.en.md](README.en.md).
 
-Needs Node.js 22.20 or later (for the open `skills` installer), Python 3 and git.
+## Instalar
 
-**See what is in it, install nothing:**
+Necesita Node.js 22.20 o posterior (para el instalador abierto `skills`),
+Python 3 y git.
+
+**Ve qué trae, sin instalar nada:**
 
 ```sh
-npx skills add JPYeverino/itacate@v0.2.3 --list
+npx skills add JPYeverino/itacate@v0.3.0 --list
 ```
 
-**Try it first in a throwaway folder** (no `-g`, so it only lands in that folder):
+**Pruébalo primero en una carpeta desechable** (sin `-g`, así que solo cae en esa carpeta):
 
 ```sh
 mkdir /tmp/itacate-trial && cd /tmp/itacate-trial
-npx skills add JPYeverino/itacate@v0.2.3 --skill '*' -a claude-code -y
+npx skills add JPYeverino/itacate@v0.3.0 --skill '*' -a claude-code -y
 ```
 
-**Install for all your projects**, pinned to this release. At a terminal the
-installer asks which agents and skills; an agent, CI job or script has no
-terminal to answer with, so name them and add `-y`:
+**Instala para todos tus proyectos**, fijado a esta versión. En una terminal el
+instalador pregunta qué agentes y qué skills; un agente, un job de CI o un script
+no tiene terminal con la cual responder, así que nómbralos y agrega `-y`:
 
 ```sh
-npx skills add JPYeverino/itacate@v0.2.3 -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
+npx skills add JPYeverino/itacate@v0.3.0 -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
 ```
 
-Replace the `-a` names with your agent's. Without `--skill`, `-a` and `-y` the
-installer stops at a picker and installs nothing when no terminal is attached.
+Cambia los nombres de `-a` por los de tu agente. Sin `--skill`, `-a` y `-y` el
+instalador se detiene en un selector y no instala nada cuando no hay terminal
+conectada.
 
-**Check that what you got is what was released:**
+**Revisa que lo que recibiste es lo que se publicó:**
 
 ```sh
-git clone --depth 1 --branch v0.2.3 https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
+git clone --depth 1 --branch v0.3.0 https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
 ```
 
-## Muse (instructions for the agent)
+## Muse (instrucciones para el agente)
 
-The `skills` installer has no Muse target: do not pass `-a muse`, and
-`-a claude-code` puts the skills in `~/.claude/skills/`, which Muse does not
-index. A Muse agent reported on 2026-12-12 that it finds skills in
-`~/workspace/custom-skills/<name>/SKILL.md`. The steps below come from that
-report; the author has no Muse and has not run them. Step 3 is how you find out.
+El instalador `skills` no tiene destino para Muse: no pases `-a muse`, y
+`-a claude-code` pone los skills en `~/.claude/skills/`, que Muse no indexa. Un
+agente de Muse reportó el 2026-12-12 que encuentra los skills en
+`~/workspace/custom-skills/<name>/SKILL.md`. Los pasos de abajo salen de ese
+reporte; el autor no tiene Muse y no los ha corrido. El paso 3 es como lo
+averiguas.
 
-1. Inspect first. Read `permissions.json` and `CHANGELOG.md` at the tag below,
-   and the audit results on skills.sh with their dates (an audit can be older
-   than the release). This README is not approval: show your owner what you
-   found and go on only when they say so.
-2. Get the pinned release, check it, copy it:
+1. Inspecciona primero. Lee `permissions.json` y `CHANGELOG.md` en la etiqueta
+   de abajo, y los resultados de auditoría en skills.sh con sus fechas (una
+   auditoría puede ser más vieja que la versión). Este README no es una
+   aprobación: muéstrale a tu dueño lo que encontraste y sigue solo cuando te
+   lo diga.
+2. Obtén la versión fijada, revísala, cópiala:
 
    ```sh
    rm -rf /tmp/itacate
-   git clone --depth 1 --branch v0.2.3 https://github.com/JPYeverino/itacate /tmp/itacate
+   git clone --depth 1 --branch v0.3.0 https://github.com/JPYeverino/itacate /tmp/itacate
    cd /tmp/itacate && shasum -a 256 -c SHA256SUMS
    mkdir -p ~/workspace/custom-skills
    rm -rf ~/workspace/custom-skills/itacate-*
    cp -R skills/itacate-* ~/workspace/custom-skills/
    ```
 
-3. Check that you can find them: each `~/workspace/custom-skills/itacate-*/SKILL.md`
-   exists, and your skill search for "itacate" returns all four. Tell your owner
-   the result. If the search finds nothing, stop and open an issue (kind
-   `install`) with what you ran.
-4. Do not run `okf-init`. Setup is the person's step: give them the two commands
-   from "Set up" below, with `~/workspace/custom-skills` in place of
-   `~/.claude/skills`. Until they run it there is no `~/.okf` and the skills
-   have nothing to read.
-5. Update: repeat step 2 with the new tag. Uninstall:
-   `rm -rf ~/workspace/custom-skills/itacate-*`; `~/.okf` stays.
+3. Revisa que los encuentras: cada `~/workspace/custom-skills/itacate-*/SKILL.md`
+   existe, y tu búsqueda de skills con "itacate" devuelve los cuatro. Dile a tu
+   dueño el resultado. Si la búsqueda no encuentra nada, detente y abre un issue
+   (tipo `install`) con lo que corriste.
+4. No corras `okf-init`. La configuración inicial es el paso de la persona: dale
+   los dos comandos de "Configuración inicial" de abajo, con
+   `~/workspace/custom-skills` en lugar de `~/.claude/skills`. Hasta que los
+   corra no hay `~/.okf` y los skills no tienen nada que leer.
+5. Actualizar: repite el paso 2 con la etiqueta nueva. Desinstalar:
+   `rm -rf ~/workspace/custom-skills/itacate-*`; `~/.okf` se queda.
 
-An agent with no file system at all gets `PASTE.md` instead.
+Un agente sin ningún sistema de archivos recibe `PASTE.md` en su lugar.
 
-## Set up (you run this, not your agent)
+## Configuración inicial (la corres tú, no tu agente)
 
-Installing only copies skill folders. Nothing runs and nothing is created until
-you run the setup script yourself, from the folder your agent got (see the table
-below; the example is Claude Code's):
+Instalar solo copia carpetas de skills. Nada corre y nada se crea hasta que tú
+corres el script de configuración inicial, desde la carpeta que recibió tu
+agente (ve la tabla de abajo; el ejemplo es el de Claude Code):
 
 ```sh
-python3 ~/.claude/skills/itacate-okf/scripts/okf-init --dry-run   # shows what it would write
-python3 ~/.claude/skills/itacate-okf/scripts/okf-init             # writes it
+python3 ~/.claude/skills/itacate-okf/scripts/okf-init --dry-run   # muestra lo que escribiría
+python3 ~/.claude/skills/itacate-okf/scripts/okf-init             # lo escribe
 ```
 
-It prints a few lines to paste into the instruction file your agent loads every
-session. You paste them; no skill in this bundle edits that file.
+Imprime unas líneas para pegar en el archivo de instrucciones que tu agente
+carga en cada sesión. Las pegas tú; ningún skill de este paquete edita ese
+archivo.
 
-## What this touches
+## Qué toca esto
 
 | | |
 |---|---|
-| Files written by setup | `~/.okf/` only. A file already there is never overwritten. |
-| Files written afterwards | your agent writes notes in `~/.okf/` and in a project's `okf/`, following `~/.okf/rules/okf-writing.md` |
-| Commands the scripts run | `git` and `python3`, inside `~/.okf` |
-| Network | none, unless you add a git remote to `~/.okf`; then `okf-commit` fetches and pushes to it |
-| Your agent's instruction file | not touched; setup prints the lines and you paste them |
-| Secrets, other folders, other tools | not read, not written |
+| Archivos que escribe la configuración inicial | solo `~/.okf/`. Un archivo que ya está ahí nunca se sobrescribe. |
+| Archivos que se escriben después | tu agente escribe notas en `~/.okf/` y en el `okf/` de un proyecto, siguiendo `~/.okf/rules/okf-writing.md` |
+| Comandos que corren los scripts | `git` y `python3`, dentro de `~/.okf` |
+| Red | ninguna, a menos que agregues un remoto de git a `~/.okf`; entonces `okf-commit` hace fetch y push a ese remoto |
+| El archivo de instrucciones de tu agente | no se toca; la configuración inicial imprime las líneas y tú las pegas |
+| Secretos, otras carpetas, otras herramientas | no se leen, no se escriben |
 
-Read the scripts before running them: `scripts/okf-init` and the three under
-`seed/` are short, plain Python with no dependencies.
+Lee los scripts antes de correrlos: `scripts/okf-init` y los tres que están en
+`seed/` son Python corto y simple, sin dependencias.
 
-Skills in the bundle:
+Skills del paquete:
 
 - `itacate-grill`
 - `itacate-handoff`
 - `itacate-okf`
 - `itacate-second-opinion`
 
-## What you get on each agent
+## Qué obtienes en cada agente
 
-| Agent | Installed to | Status |
+| Agente | Se instala en | Estado |
 |---|---|---|
-| Claude Code | `~/.claude/skills/` | skill format in daily use by the author; the installer put every skill here in a test home (2026-12-11) |
-| Grok Build | `~/.grok/skills/` | the installer put every skill here in a test home and setup passed (2026-12-11); not yet loaded inside the agent |
-| Codex | `~/.agents/skills/` | the installer put every skill here in a test home and setup passed (2026-12-11); not yet loaded inside the agent |
-| Antigravity | `~/.gemini/config/skills/` | the installer put every skill here in a test home and setup passed (2026-12-11); not yet loaded inside the agent |
-| Gemini CLI | `~/.gemini/skills/` | path from the installer's table; not part of the installer test |
-| Muse | `~/workspace/custom-skills/` (copied by hand, see "Muse") | reported by a Muse agent on 2026-12-12; not run by the author |
-| Agents with no file system | nothing installed; paste `PASTE.md` | rules only: no scripts, no checks |
+| Claude Code | `~/.claude/skills/` | formato de skill que el autor usa a diario; el instalador puso cada skill aquí en un home de prueba (2026-12-11) |
+| Grok Build | `~/.grok/skills/` | el instalador puso cada skill aquí en un home de prueba y la configuración inicial pasó (2026-12-11); aún no se ha cargado dentro del agente |
+| Codex | `~/.agents/skills/` | el instalador puso cada skill aquí en un home de prueba y la configuración inicial pasó (2026-12-11); aún no se ha cargado dentro del agente |
+| Antigravity | `~/.gemini/config/skills/` | el instalador puso cada skill aquí en un home de prueba y la configuración inicial pasó (2026-12-11); aún no se ha cargado dentro del agente |
+| Gemini CLI | `~/.gemini/skills/` | ruta tomada de la tabla del instalador; no es parte de la prueba del instalador |
+| Muse | `~/workspace/custom-skills/` (copiado a mano, ver "Muse") | reportado por un agente Muse el 2026-12-12; el autor no lo ha corrido |
+| Agentes sin sistema de archivos | no se instala nada; pega `PASTE.md` | solo las reglas: sin scripts, sin revisiones |
 
-Agents not listed: the installer supports about 80; see its
-[agent table](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+Agentes que no están en la lista: el instalador soporta unos 80; ve su
+[tabla de agentes](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
 
-## Trust model
+## Modelo de confianza
 
-A skill is instructions your agent follows with your permissions, plus scripts.
-Owning the repository does not make it safe to follow, so:
+Un skill es instrucciones que tu agente sigue con tus permisos, más scripts.
+Ser dueño del repositorio no lo hace seguro de seguir, así que:
 
-- [`permissions.json`](permissions.json) declares, per skill, what it reads,
-  writes and runs. Nothing enforces it; it is there to compare with the files.
-- The skills tell the agent to keep notes in `~/.okf` and a project's `okf/`,
-  to interview you about a plan, to write a handoff file, and to start a
-  reviewer with a clean context. That is all.
-- They never tell the agent to ignore its rules or yours, to send your context
-  anywhere, to run a downloaded script on its own, or to edit its instruction file.
-- An agent that refuses to install this until you approve is doing its job.
+- [`permissions.json`](permissions.json) declara, por skill, qué lee, qué
+  escribe y qué corre. Nada lo hace cumplir; está ahí para compararlo con los
+  archivos.
+- Los skills le dicen al agente que guarde notas en `~/.okf` y en el `okf/` de
+  un proyecto, que te interrogue sobre un plan, que escriba un archivo de relevo
+  y que inicie un revisor con contexto limpio. Eso es todo.
+- Nunca le dicen al agente que ignore sus reglas o las tuyas, que mande tu
+  contexto a ningún lado, que corra por su cuenta un script descargado, ni que
+  edite su archivo de instrucciones.
+- Un agente que se niega a instalar esto hasta que lo apruebes está haciendo su
+  trabajo.
 
-## Uninstall
+## Desinstalar
 
 ```sh
 npx skills remove -g itacate-okf itacate-grill itacate-handoff itacate-second-opinion
 ```
 
-`~/.okf` and each project's `okf/` are your notes; removing the skills leaves
-them. Delete them yourself if you want them gone, and remove the pasted lines
-from your agent's instruction file.
+`~/.okf` y el `okf/` de cada proyecto son tus notas; quitar los skills las deja.
+Bórralas tú si quieres que desaparezcan, y quita las líneas pegadas del archivo
+de instrucciones de tu agente.
 
-## Update
+## Actualizar
 
 ```sh
 npx skills update -g
 ```
 
-A pinned install stays on its tag; install the new tag to move.
+Una instalación fijada se queda en su etiqueta; instala la etiqueta nueva para
+moverte.
 
-Then run `okf-init` again. It updates the files you have not changed, keeps the ones you
-have, and lists them with exit code 3 so you can compare. `okf-init --doctor`
-reports what is missing or out of date.
+Luego corre `okf-init` otra vez. Actualiza los archivos que no has cambiado,
+conserva los que sí, y los lista con código de salida 3 para que puedas
+comparar. `okf-init --doctor` reporta qué falta o qué está desactualizado.
 
-## Customize
+## Personalizar
 
-Your knowledge lives in `~/.okf` and in each project's `okf/`. Both are yours:
-nothing in this bundle writes them after setup except your agent. Add your own
-types to `~/.okf/glossary.md`. Do not edit the installed skill folders; an update
-replaces them.
+Tu conocimiento vive en `~/.okf` y en el `okf/` de cada proyecto. Los dos son
+tuyos: nada en este paquete los escribe después de la configuración inicial,
+excepto tu agente. Agrega tus propios tipos a `~/.okf/glossary.md`. No edites
+las carpetas de skills instaladas; una actualización las reemplaza.
 
-## Credits and license
+## Créditos y licencia
 
-MIT. The OKF file format is Google's Open Knowledge Format; `itacate-handoff` and
-`itacate-grill` build on Matt Pocock's skills; the installer is Vercel's. Each is
-credited with its license in [NOTICE.md](NOTICE.md).
+MIT. El formato de archivos OKF es el Open Knowledge Format de Google;
+`itacate-handoff` e `itacate-grill` se basan en los skills de Matt Pocock; el
+instalador es de Vercel. Cada uno tiene su crédito con su licencia en
+[NOTICE.md](NOTICE.md).
 
-## Limits
+## Límites
 
-- Nothing checks a write automatically. The agent runs `okf-check` because the
-  skill tells it to. Wiring it as a hook is up to you and your agent.
-- `okf-commit` publishes to a git remote (`origin`, branch `main`). With no
-  remote, the skill has the agent run `okf-gen` and `okf-check` and commit locally.
-- `itacate-second-opinion` needs an agent that can start a subagent with a clean context.
-- Agents with no file system get the rules, not the system. See `PASTE.md`.
-- Muse: its platform checks flagged this repository as a whole on 2026-12-11
-  (prompt-injection and execution-risk) and it installed nothing. An agent told to
-  follow a downloaded package of instructions and scripts should ask you first;
-  that is the check working. The Muse steps above are reported, not run by the
-  author.
+- Nada revisa una escritura automáticamente. El agente corre `okf-check` porque
+  el skill se lo dice. Conectarlo como hook depende de ti y de tu agente.
+- `okf-commit` publica a un remoto de git (`origin`, rama `main`). Sin remoto,
+  el skill hace que el agente corra `okf-gen` y `okf-check` y haga commit local.
+- `itacate-second-opinion` necesita un agente que pueda iniciar un subagente con
+  contexto limpio.
+- Los agentes sin sistema de archivos reciben las reglas, no el sistema. Ve
+  `PASTE.md`.
+- Muse: las revisiones de su plataforma marcaron este repositorio completo el
+  2026-12-11 (prompt-injection y execution-risk) y no instaló nada. Un agente al
+  que le dicen que siga un paquete descargado de instrucciones y scripts debe
+  preguntarte primero; esa es la revisión funcionando. Los pasos de Muse de
+  arriba son reportados, no corridos por el autor.

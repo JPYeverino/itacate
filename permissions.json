@@ -1,33 +1,33 @@
 {
-  "about": "What each skill has an agent read, write and run. Declared by the author, not enforced by anything: compare it with the files, which are short. No skill tells an agent to ignore its rules, to send anything anywhere, or to edit its own instruction file.",
+  "about": "Lo que cada skill hace que un agente lea, escriba y corra. Declarado por el autor, nada lo hace cumplir: compáralo con los archivos, que son cortos. Ningún skill le dice a un agente que ignore sus reglas, que mande nada a ningún lado, ni que edite su propio archivo de instrucciones.",
   "skills": {
     "itacate-okf": {
       "reads": ["~/.okf/", "<project>/okf/"],
       "writes": ["~/.okf/", "<project>/okf/"],
-      "commands": ["python3 ~/.okf/bin/okf-gen", "python3 ~/.okf/tools/okf-check/okf-check", "python3 ~/.okf/bin/okf-commit", "git (inside ~/.okf)", "scripts/okf-init --doctor (reads only)"],
-      "person_runs": ["scripts/okf-init (creates ~/.okf; never overwrites an existing file)"],
-      "network": "none; okf-commit fetches and pushes only if the person added a git remote to ~/.okf",
+      "commands": ["python3 ~/.okf/bin/okf-gen", "python3 ~/.okf/tools/okf-check/okf-check", "python3 ~/.okf/bin/okf-commit", "git (dentro de ~/.okf)", "scripts/okf-init --doctor (solo lee)"],
+      "person_runs": ["scripts/okf-init (crea ~/.okf; nunca sobrescribe un archivo existente)"],
+      "network": "ninguna; okf-commit hace fetch y push solo si la persona agregó un remoto de git a ~/.okf",
       "edits_agent_instructions": false
     },
     "itacate-grill": {
-      "reads": ["~/.okf/", "<project>/okf/", "files and web pages the plan under discussion names"],
-      "writes": ["~/.okf/", "<project>/okf/", "the partner document named in the project's bindings"],
+      "reads": ["~/.okf/", "<project>/okf/", "archivos y páginas web que nombra el plan en discusión"],
+      "writes": ["~/.okf/", "<project>/okf/", "el documento para socios nombrado en los bindings del proyecto"],
       "commands": [],
-      "network": "only what the agent's own research tools use",
+      "network": "solo la que usan las herramientas de investigación del propio agente",
       "edits_agent_instructions": false
     },
     "itacate-handoff": {
-      "reads": ["the current conversation", "<project>/okf/"],
-      "writes": ["<project>/okf/", "~/.okf/", "one handoff file in /tmp"],
+      "reads": ["la conversación actual", "<project>/okf/"],
+      "writes": ["<project>/okf/", "~/.okf/", "un archivo de relevo en /tmp"],
       "commands": [],
-      "network": "none",
+      "network": "ninguna",
       "edits_agent_instructions": false
     },
     "itacate-second-opinion": {
-      "reads": ["the plan file", "~/.okf/methods/second-opinion.md"],
-      "writes": ["a copy of the plan in a scratch folder, when the plan exists only in chat"],
-      "commands": ["starts one subagent with a clean context"],
-      "network": "none",
+      "reads": ["el archivo del plan", "~/.okf/methods/second-opinion.md"],
+      "writes": ["una copia del plan en una carpeta temporal, cuando el plan existe solo en el chat"],
+      "commands": ["inicia un subagente con contexto limpio"],
+      "network": "ninguna",
       "edits_agent_instructions": false
     }
   }

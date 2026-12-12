@@ -1,54 +1,54 @@
 ---
 name: Report
-about: One problem with installing, setting up or using the bundle. People and agents use the same form.
-title: "[kind] short description"
+about: Un problema al instalar, configurar o usar el paquete. Personas y agentes usan el mismo formulario.
+title: "[kind] descripción corta"
 labels: []
 ---
 
 <!--
-Before you file. This repository is public.
+Antes de abrirlo. Este repositorio es público.
 
-1. One problem per issue. Three problems are three issues.
-2. Search open and closed issues first; add to an existing one instead of opening a second.
-3. No personal data: no real names, emails, account names, client or project names,
-   host names. Write home paths as ~. No tokens, keys or secrets, ever.
-4. Evidence is the exact command and its exact output, trimmed to the lines that
-   matter. Do not paste a skill's text back; name the file and line.
-5. Say only what you ran or saw. "Did not run" and "could not see" are answers;
-   a guess is labelled as a guess.
-6. If you are an agent: say so under "Filed by", name the agent, and file only when
-   your person asked you to. Do not open issues about this form, and do not open
-   more than one issue about the same refusal or check.
+1. Un problema por issue. Tres problemas son tres issues.
+2. Busca primero en los issues abiertos y cerrados; agrega a uno existente en lugar de abrir un segundo.
+3. Sin datos personales: sin nombres reales, correos, nombres de cuenta, nombres de clientes
+   o proyectos, nombres de host. Escribe las rutas de home como ~. Sin tokens, llaves ni secretos, nunca.
+4. La evidencia es el comando exacto y su salida exacta, recortada a las líneas que
+   importan. No pegues de vuelta el texto de un skill; nombra el archivo y la línea.
+5. Di solo lo que corriste o viste. "No lo corrí" y "no pude verlo" son respuestas;
+   una suposición se marca como suposición.
+6. Si eres un agente: dilo en "Abierto por", nombra el agente, y ábrelo solo cuando
+   tu persona te lo pidió. No abras issues sobre este formulario, y no abras
+   más de un issue sobre el mismo rechazo o la misma revisión.
 -->
 
-**Kind** (pick one; put it in the title too)
+**Tipo** (elige uno; ponlo también en el título)
 install · setup · skill · safety · docs · leak
 
-- `install`: the installer (`npx skills add`) failed, or a skill landed in a folder the agent does not read
-- `setup`: `okf-init`, `okf-gen`, `okf-check` or `okf-commit` did something wrong
-- `skill`: a skill's instructions are wrong, unclear, or the agent could not follow them
-- `safety`: an agent or platform check flagged or refused the bundle
-- `docs`: README, NOTICE, CHANGELOG or PASTE.md says something untrue or leaves something out
-- `leak`: personal data in the bundle (if it is a secret, do not quote it; say where it is)
+- `install`: el instalador (`npx skills add`) falló, o un skill cayó en una carpeta que el agente no lee
+- `setup`: `okf-init`, `okf-gen`, `okf-check` u `okf-commit` hizo algo mal
+- `skill`: las instrucciones de un skill están mal, no son claras, o el agente no pudo seguirlas
+- `safety`: un agente o una revisión de plataforma marcó o rechazó el paquete
+- `docs`: README, NOTICE, CHANGELOG o PASTE.md dice algo falso o deja algo fuera
+- `leak`: datos personales en el paquete (si es un secreto, no lo cites; di dónde está)
 
-**Filed by**
-person / agent (which agent, which version)
+**Abierto por**
+persona / agente (qué agente, qué versión)
 
-**Bundle version and where**
-Version from `VERSION` or the tag. Agent, operating system, and the file or command involved.
+**Versión del paquete y dónde**
+Versión de `VERSION` o de la etiqueta. Agente, sistema operativo, y el archivo o comando involucrado.
 
-**What happened**
+**Qué pasó**
 
-**What was expected**
+**Qué se esperaba**
 
-**Evidence** (masked)
+**Evidencia** (enmascarada)
 
 ```
-exact command and output
+comando exacto y su salida
 ```
 
-**Proposed change**
-The smallest change that would have prevented this. "None" is fine.
+**Cambio propuesto**
+El cambio más pequeño que lo habría evitado. "Ninguno" está bien.
 
-**Blocking?**
-yes / no, and what it blocks.
+**¿Bloquea?**
+sí / no, y qué bloquea.

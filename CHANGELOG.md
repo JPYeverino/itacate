@@ -1,62 +1,88 @@
 # Changelog
 
-For people who installed the bundle. A **Breaking** entry carries an
-**Action required** line with the exact step to run.
+Para quienes instalaron el paquete. Una entrada **Incompatible** lleva una
+línea **Acción requerida** con el paso exacto que hay que correr.
+
+## 0.3.0
+
+### Incompatible
+- La edición principal ahora está en español: el README, los cuatro skills, las
+  reglas, el glosario, el playbook y el método de la semilla, y lo que imprime
+  `okf-init`. Las etiquetas `vX.Y.Z` en `main` instalan español. El inglés
+  sigue en la rama `en`, con etiquetas `vX.Y.Z-en`.
+  **Acción requerida:** para seguir en inglés, instala y actualiza desde la
+  etiqueta `-en`: `npx skills add JPYeverino/itacate@v0.3.0-en -g --skill '*' -y`. Si
+  actualizas desde una etiqueta normal y luego corres `okf-init`, los archivos
+  de `~/.okf` que nunca cambiaste se reemplazan por su versión en español; los
+  que cambiaste se conservan.
+
+### Límites
+- La revisión de frases de relato de `okf-check` solo conoce frases en inglés;
+  en un OKF en español esa revisión no encuentra nada.
+- Los nombres de tipo (`Playbook`, `Method`, `Rule`, ...) y las llaves del
+  frontmatter siguen en inglés en las dos ediciones, porque los scripts los leen.
 
 ## 0.2.3
 
-### Added
-- README: a Muse section written for the agent: inspect and ask the owner, copy
-  the pinned release into `~/workspace/custom-skills/`, check that the skills are
-  found, leave setup to the person, update and uninstall (#4).
+### Agregado
+- README: una sección de Muse escrita para el agente: inspeccionar y preguntar
+  al dueño, copiar la versión fijada a `~/workspace/custom-skills/`, revisar que
+  los skills se encuentran, dejar la configuración inicial a la persona,
+  actualizar y desinstalar (#4).
 
-### Fixed
-- The agent table sent Muse to `PASTE.md` while the install section gave a copy
-  path. The table now matches; `PASTE.md` is for agents with no file system.
+### Corregido
+- La tabla de agentes mandaba a Muse a `PASTE.md` mientras la sección de
+  instalación daba una ruta de copia. La tabla ahora coincide; `PASTE.md` es
+  para agentes sin sistema de archivos.
 
 ## 0.2.2
 
-From Snyk's audit of `itacate-okf` on skills.sh (E004, W013).
+De la auditoría de Snyk a `itacate-okf` en skills.sh (E004, W013).
 
-### Fixed
-- `okf-commit` ran the `okf-check` copy it had just fetched from the remote. It
-  now runs the copy already on the machine, so nothing fetched is executed.
-  **Action required:** existing installs keep their old `~/.okf/bin/okf-commit`;
-  rerun `scripts/okf-init` (it reports the file if you changed it).
-- The project-setup playbook told the agent to add a line to the repo's
-  instruction file, against `permissions.json`. The agent now shows the line and
-  the person adds it.
+### Corregido
+- `okf-commit` corría la copia de `okf-check` que acababa de traer del remoto.
+  Ahora corre la copia que ya está en la máquina, así que no se ejecuta nada
+  traído.
+  **Acción requerida:** las instalaciones existentes conservan su
+  `~/.okf/bin/okf-commit` viejo; vuelve a correr `scripts/okf-init` (reporta el
+  archivo si lo cambiaste).
+- El playbook de configuración de proyecto le decía al agente que agregara una
+  línea al archivo de instrucciones del repo, contra `permissions.json`. Ahora
+  el agente muestra la línea y la persona la agrega.
 
-### Changed
-- `itacate-okf` states that nothing is pushed without a remote the person added,
-  and that the agent reports each push.
+### Cambiado
+- `itacate-okf` declara que no se hace push de nada sin un remoto que la persona
+  haya agregado, y que el agente reporta cada push.
 
 ## 0.2.1
 
-### Added
-- `permissions.json`: what each skill reads, writes and runs.
-- `SHA256SUMS`, and README commands pinned to the release tag.
-- README: list without installing, throwaway-folder trial, a command that runs
-  with no terminal, a manual path for Muse, the trust model, uninstall.
-- An issue form and `closed-issues.md`.
+### Agregado
+- `permissions.json`: qué lee, qué escribe y qué corre cada skill.
+- `SHA256SUMS`, y comandos del README fijados a la etiqueta de la versión.
+- README: listar sin instalar, prueba en carpeta desechable, un comando que
+  corre sin terminal, una ruta manual para Muse, el modelo de confianza,
+  desinstalar.
+- Un formulario de issues y `closed-issues.md`.
 
 ## 0.2.0
 
-### Breaking
-- Setup is run by the person, not by the agent. `itacate-okf` no longer tells the
-  agent to run `okf-init` or to edit its instruction file.
-  **Action required:** none if `~/.okf` already exists. New installs: run the two
-  `okf-init` commands in the README.
+### Incompatible
+- La configuración inicial la corre la persona, no el agente. `itacate-okf` ya
+  no le dice al agente que corra `okf-init` ni que edite su archivo de
+  instrucciones.
+  **Acción requerida:** ninguna si `~/.okf` ya existe. Instalaciones nuevas:
+  corre los dos comandos de `okf-init` del README.
 
-### Added
-- README: "What this touches" (files, commands, network).
+### Agregado
+- README: "Qué toca esto" (archivos, comandos, red).
 
 ## 0.1.0
 
-### Added
-- `itacate-okf` skill: sets up `~/.okf` (writing rule, glossary, index, `okf-gen`,
-  `okf-check`, `okf-commit`) with `scripts/okf-init`; never overwrites a file
-  that is already there.
-- `itacate-grill`, `itacate-handoff`, `itacate-second-opinion` skills.
-- `PASTE.md` for agents with no skills folder.
-- `LICENSE` (MIT) and `NOTICE.md`, crediting each original owner under its license.
+### Agregado
+- Skill `itacate-okf`: configura `~/.okf` (regla de escritura, glosario, índice,
+  `okf-gen`, `okf-check`, `okf-commit`) con `scripts/okf-init`; nunca
+  sobrescribe un archivo que ya está ahí.
+- Skills `itacate-grill`, `itacate-handoff`, `itacate-second-opinion`.
+- `PASTE.md` para agentes sin carpeta de skills.
+- `LICENSE` (MIT) y `NOTICE.md`, con crédito a cada dueño original bajo su
+  licencia.

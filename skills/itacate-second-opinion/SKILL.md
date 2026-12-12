@@ -1,33 +1,35 @@
 ---
 name: itacate-second-opinion
-description: Review a plan with a fresh, clean-context subagent against a fixed rubric — unanswered questions, alternatives, the framework the plan uses and others. Use whenever a plan settles (end of itacate-grill), a plan file (DESIGN.md, PLAN.md, plans/*, *plan*.md, a plan PDF) is written or shared, the plan-review-nudge hook fires, or the operator asks for a review, second opinion, "what's missing", gaps or alternatives in any plan, in any domain.
+description: Revisa un plan con un subagente nuevo, de contexto limpio, contra una rúbrica fija — preguntas sin responder, alternativas, el marco que usa el plan y otros. Úsalo siempre que un plan quede resuelto (al final de itacate-grill), se escriba o se comparta un archivo de plan (DESIGN.md, PLAN.md, plans/*, *plan*.md, un PDF de plan), se dispare el hook plan-review-nudge, o el operador pida una revisión, una segunda opinión, "qué falta", huecos o alternativas en cualquier plan, en cualquier dominio.
 ---
 
 # itacate-second-opinion
 
-Rubric and why: `~/.okf/methods/second-opinion.md`. Read it first.
+La rúbrica y el porqué: `~/.okf/methods/second-opinion.md`. Léelo primero.
 
-## Steps
+## Pasos
 
-1. **Get the plan as a file.** A path the operator gave or a file just written → use
-   it. Plan only in chat → write it verbatim to the scratchpad and use that path.
-2. **Spawn one fresh subagent** (Agent tool, `general-purpose`; never `fork`,
-   which inherits this conversation). The prompt carries only:
-   - the plan's absolute path and the method's path (`~/.okf/methods/second-opinion.md`);
-   - facts the plan depends on that aren't in it, as bare facts with paths
-     (e.g. "an experiment testing message B is running: <path>"), never
-     opinions about the plan;
-   - the output language and length.
-   Nothing about what you or the operator think of the plan.
-3. **Relay the review.** Pass it on as written, trimmed to the length. Then,
-   separately and marked as yours, add anything you know that the reviewer
-   couldn't (it contradicts a decision, a constraint it didn't see). Don't
-   argue findings away; the operator decides.
-4. **Offer next steps** in one line: apply fixes to the plan, park an
-   alternative in an ideas file, or copy the review (`pbcopy`).
+1. **Consigue el plan como archivo.** Una ruta que dio el operador o un archivo
+   recién escrito → úsalo. Plan solo en el chat → escríbelo textualmente en el
+   scratchpad y usa esa ruta.
+2. **Lanza un subagente nuevo** (herramienta Agent, `general-purpose`; nunca
+   `fork`, que hereda esta conversación). El prompt lleva solo:
+   - la ruta absoluta del plan y la ruta del método (`~/.okf/methods/second-opinion.md`);
+   - los hechos de los que depende el plan y que no están en él, como hechos
+     escuetos con rutas (p. ej. "hay un experimento en curso que prueba el
+     mensaje B: <ruta>"), nunca opiniones sobre el plan;
+   - el idioma y la extensión de la salida.
+   Nada sobre lo que tú o el operador piensan del plan.
+3. **Transmite la revisión.** Pásala tal como está escrita, recortada a la
+   extensión. Luego, aparte y marcado como tuyo, agrega lo que sepas y el
+   revisor no podía saber (contradice una decisión, una restricción que no
+   vio). No descartes los hallazgos con argumentos; el operador decide.
+4. **Ofrece los siguientes pasos** en una línea: aplicar las correcciones al
+   plan, guardar una alternativa en un archivo de ideas, o copiar la revisión
+   (`pbcopy`).
 
-## Don't
+## No hagas
 
-- Review it yourself in this context when a subagent is available. The
-  author's context anchors the review.
-- Run it twice on an unchanged plan in one session.
+- Revisarlo tú mismo en este contexto cuando hay un subagente disponible. El
+  contexto del autor ancla la revisión.
+- Correrlo dos veces sobre un plan sin cambios en una misma sesión.

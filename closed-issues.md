@@ -1,7 +1,7 @@
-# Closed issues
+# Issues cerrados
 
-One line per closed issue, newest last: `#issue | kind | what was wrong | lesson`.
+Una línea por issue cerrado, el más nuevo al final: `#issue | kind | what was wrong | lesson`.
 
-- #1 | docs | the README's install line stops at a picker when no terminal is attached | every command in the README is shown in the form an agent or CI can run: pinned tag, `--skill`, `-a`, `-y`.
-- #2 | install | no path for Muse; the installer has no Muse target | an agent the installer does not know gets a manual path in the README, labelled with who reported the folder.
-- #3 | safety | an agent refused the repository and nothing in it said what the skills touch or how to check what was reviewed | a bundle states its permissions, pins its tag, ships checksums and tells people to try it in a throwaway folder first.
+- #1 | docs | la línea de instalación del README se detiene en un selector cuando no hay terminal conectada | cada comando del README se muestra en la forma que un agente o CI puede correr: etiqueta fijada, `--skill`, `-a`, `-y`.
+- #2 | install | no había ruta para Muse; el instalador no tiene destino para Muse | un agente que el instalador no conoce recibe una ruta manual en el README, marcada con quién reportó la carpeta.
+- #3 | safety | un agente rechazó el repositorio y nada en él decía qué tocan los skills ni cómo revisar lo que se revisó | un paquete declara sus permisos, fija su etiqueta, trae sumas de verificación y le dice a la gente que lo pruebe primero en una carpeta desechable.

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""okf-init — create or update ~/.okf from the seed shipped with the itacate-okf skill.
+"""okf-init — crea o actualiza ~/.okf a partir de la semilla que viene con el skill itacate-okf.
 
-Usage:
-  okf-init             add what is missing; update files you have not changed
-  okf-init --dry-run   say what would happen, write nothing
-  okf-init --doctor    report what is missing or out of date; exit 1 on problems
+Uso:
+  okf-init             agrega lo que falta; actualiza los archivos que no has cambiado
+  okf-init --dry-run   dice qué pasaría, no escribe nada
+  okf-init --doctor    reporta lo que falta o está desactualizado; sale con 1 si hay problemas
 
-It never overwrites a file you changed or wrote yourself. Such a file is kept
-and listed, and the run exits 3 so you can compare it with the seed.
-OKF_HOME overrides ~/.okf.
+Nunca sobrescribe un archivo que cambiaste o escribiste tú. Ese archivo se conserva
+y se lista, y la corrida sale con 3 para que lo compares con la semilla.
+OKF_HOME reemplaza a ~/.okf.
 """
 import hashlib
 import json
@@ -48,11 +48,11 @@ def doctor():
     for rel in seed_files():
         dest = OKF / rel
         if not dest.exists():
-            problems.append(f"missing {rel}")
+            problems.append(f"falta {rel}")
         elif rel.startswith(("bin/", "tools/")) and not os.access(dest, os.X_OK):
-            problems.append(f"not executable: {rel}")
+            problems.append(f"no es ejecutable: {rel}")
     if not (OKF / ".git").exists():
-        problems.append("~/.okf is not a git repo (okf-gen builds the log from git history)")
+        problems.append("~/.okf no es un repo de git (okf-gen arma la bitácora a partir del historial de git)")
     elif not problems:
         for label, cmd in (("okf-gen --check", [str(OKF / "bin/okf-gen"), "--check", str(OKF)]),
                            ("okf-check", [str(OKF / "tools/okf-check/okf-check"), str(OKF)])):
@@ -60,15 +60,15 @@ def doctor():
             if r.returncode:
                 problems.append(f"{label}: " + (r.stdout + r.stderr).strip().replace("\n", "\n    "))
     if problems:
-        print("okf doctor: problems")
+        print("okf doctor: problemas")
         for p in problems:
             print(f"  {p}")
-        print("Run okf-init to add what is missing.")
+        print("Corre okf-init para agregar lo que falta.")
         return 1
     if git("remote").stdout.strip():
-        print("publishing: bin/okf-commit (remote found)")
+        print("publishing: bin/okf-commit (se encontró un remoto)")
     else:
-        print("publishing: no git remote; commit locally after bin/okf-gen and okf-check")
+        print("publishing: sin remoto de git; haz commit local después de bin/okf-gen y okf-check")
     print("OK")
     return 0
 
@@ -81,7 +81,7 @@ def main():
     if "--doctor" in args:
         return doctor()
     dry = "--dry-run" in args
-    pre = "would be " if dry else ""
+    pre = "sería " if dry else ""
     version = (SKILL / "VERSION").read_text().strip() if (SKILL / "VERSION").exists() else "unknown"
     try:
         state = json.loads(STATE.read_text())
@@ -94,14 +94,14 @@ def main():
         src, dest = SEED / rel, OKF / rel
         want = sha(src)
         if not dest.exists():
-            action = "added"
+            action = "agregado"
         elif rel in CREATE_ONLY:
             continue  # okf-gen and the user own it from the first run on
         elif sha(dest) == want:
             known[rel] = want
             continue
         elif known.get(rel) == sha(dest):
-            action = "updated"  # still as the kit left it, so the kit may replace it
+            action = "actualizado"  # still as the kit left it, so the kit may replace it
         else:
             kept.append(rel)
             continue
@@ -112,7 +112,7 @@ def main():
             shutil.copy2(src, dest)
             known[rel] = want
     for rel in kept:
-        print(f"  kept yours: {rel} (differs from the seed at {SEED / rel})")
+        print(f"  se conservó el tuyo: {rel} (difiere de la semilla en {SEED / rel})")
     if dry:
         return 3 if kept else 0
 
@@ -125,18 +125,18 @@ def main():
         for _ in range(2):  # the index lists log.md only once the first pass has written it
             subprocess.run([sys.executable, str(OKF / "bin/okf-gen"), str(OKF)], cwd=OKF)
         commit("okf: generated log and index")
-        print(f"  created git repo in {OKF}")
+        print(f"  se creó un repo de git en {OKF}")
     elif changed:
-        print(f"  {OKF} is your repo: run bin/okf-gen, then commit these files yourself")
+        print(f"  {OKF} es tu repo: corre bin/okf-gen, luego haz commit de estos archivos tú mismo")
 
     if not changed and not kept:
-        print(f"~/.okf is current (kit {version})")
+        print(f"~/.okf está al día (kit {version})")
     entry = SKILL / "entry-point.md"
     if changed and entry.exists():
-        print("\nAdd these lines to the instruction file your agent loads every session:\n")
+        print("\nAgrega estas líneas al archivo de instrucciones que tu agente carga en cada sesión:\n")
         print(entry.read_text().rstrip())
     if kept:
-        print("\nAction required: compare the kept files with the seed and merge by hand.")
+        print("\nAcción requerida: compara los archivos conservados con la semilla y combínalos a mano.")
         return 3
     return 0
 

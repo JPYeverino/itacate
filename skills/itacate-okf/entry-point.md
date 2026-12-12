@@ -2,6 +2,7 @@
 
 @~/.okf/index.md
 
-The index above is OKF: the agent's memory of how I work across projects. I own
-it; agents write it, following the IMPORTANT rules file it links. Open a listed
-file only when the task touches it. Each project keeps its own `okf/`.
+El índice de arriba es OKF: la memoria del agente sobre cómo trabajo en todos
+mis proyectos. Soy su dueño; los agentes lo escriben, siguiendo el archivo de
+reglas IMPORTANT que enlaza. Abre un archivo listado solo cuando la tarea lo
+toque. Cada proyecto tiene su propio `okf/`.

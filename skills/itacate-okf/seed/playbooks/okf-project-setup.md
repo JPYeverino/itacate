@@ -1,16 +1,16 @@
 ---
 type: Playbook
-title: OKF project setup
-description: Give a repo its own okf/ (index with bindings, glossary, log, agent entry point) so every session there loads it and every write is checked.
-summary: 'give a repo its okf/: index with bindings, glossary, log, entry point, check.'
+title: Configuración inicial de OKF en un proyecto
+description: Dale a un repo su propio okf/ (índice con bindings, glosario, bitácora, punto de entrada del agente) para que cada sesión ahí lo cargue y cada escritura se revise.
+summary: 'dale a un repo su okf/: índice con bindings, glosario, bitácora, punto de entrada, revisión.'
 ---
 
-# OKF project setup
+# Configuración inicial de OKF en un proyecto
 
-Output: a repo whose sessions load `okf/index.md` at start and whose OKF writes
-pass `okf-check`.
+Resultado: un repo cuyas sesiones cargan `okf/index.md` al inicio y cuyas
+escrituras a OKF pasan `okf-check`.
 
-1. Create `okf/index.md`:
+1. Crea `okf/index.md`:
 
    ```markdown
    ---
@@ -29,13 +29,15 @@ pass `okf-check`.
    - Lessons: transferable ones go to ~/.okf/ without asking
    ```
 
-2. Create `okf/glossary.md` (`type: Glossary`) for domain types and words not
-   in `~/.okf/glossary.md`, one line each: `- **term** — definition`.
-3. Create `okf/log.md` with a `# Log` heading; one line per file change.
-4. Show the person the one line that points to `okf/index.md` (an import where
-   their agent supports one: `@okf/index.md`) and name the instruction file it
-   belongs in (`AGENTS.md`, or the agent's own). The person adds it; the agent
-   does not edit instruction files.
-5. Run `~/.okf/tools/okf-check/okf-check okf`; it must print `OK`.
+2. Crea `okf/glossary.md` (`type: Glossary`) para los tipos del dominio y las
+   palabras que no están en `~/.okf/glossary.md`, una línea cada una:
+   `- **term** — definition`.
+3. Crea `okf/log.md` con un encabezado `# Log`; una línea por cambio de archivo.
+4. Muestra a la persona la única línea que apunta a `okf/index.md` (un import
+   donde su agente lo soporte: `@okf/index.md`) y nombra el archivo de
+   instrucciones donde va (`AGENTS.md`, o el del propio agente). La persona la
+   agrega; el agente no edita archivos de instrucciones.
+5. Corre `~/.okf/tools/okf-check/okf-check okf`; debe imprimir `OK`.
 
-`decisions/` and concept folders appear when their first file does.
+`decisions/` y las carpetas de conceptos aparecen cuando aparece su primer
+archivo.

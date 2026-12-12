@@ -1,42 +1,44 @@
 ---
 name: itacate-handoff
-description: Compact the current session into a handoff document for a fresh agent, flushing durable knowledge into the OKF base first. Use when the user wants to clear context, end a session, or pass work to another agent. Adapted from mattpocock/skills' handoff.
-argument-hint: "What will the next session be used for?"
+description: Compacta la sesión actual en un documento de relevo para un agente nuevo, vaciando primero el conocimiento duradero en la base OKF. Úsalo cuando el usuario quiere limpiar el contexto, terminar la sesión ("antes de terminar la sesión", "cerremos por hoy") o pasarle el trabajo a otro agente ("haz el relevo"). Adaptado del handoff de mattpocock/skills.
+argument-hint: "¿Para qué se va a usar la siguiente sesión?"
 disable-model-invocation: true
 ---
 
-# itacate-handoff (OKF-aware)
+# itacate-handoff (con OKF)
 
-A handoff carries *working state*, never *knowledge*. Before writing it, flush
-everything durable out of the conversation into its permanent home:
+Un relevo lleva *estado de trabajo*, nunca *conocimiento*. Antes de
+escribirlo, vacía todo lo duradero de la conversación en su lugar permanente:
 
-- Knowledge, terms, agreements that settled this session → project `okf/`
-  concept files (or `~/.okf/` if it passes the promotion test).
-- Decisions meeting the three gates → `okf/decisions/`.
-- A dated session entry → `okf/log.md`.
+- Conocimiento, términos y acuerdos que quedaron resueltos en esta sesión →
+  archivos de concepto del `okf/` del proyecto (o `~/.okf/` si pasa la prueba
+  de promoción).
+- Decisiones que cumplen los tres filtros → `okf/decisions/`.
+- Una entrada de sesión con fecha → `okf/log.md`.
 
-If it would hurt to lose it, it does not belong in the handoff — it belongs in
-okf/. The handoff should be safe to delete the moment the next session starts.
+Si dolería perderlo, no va en el relevo — va en okf/. El relevo debe poder
+borrarse sin riesgo en cuanto empiece la siguiente sesión.
 
-## Generate the document
+## Genera el documento
 
-1. Summarize: what was being done, key outcomes, exact next steps (most
-   specific first).
-2. Reference artifacts by path or URL — okf/ files, commits, sheets, docs.
-   Never reproduce their content.
-3. Include a "start here" reading order for the next agent (typically:
-   project okf/index.md, then the relevant concept files, then this handoff).
-4. Recommend which skills the next session should invoke (e.g. the project's
-   grill skill).
-5. Redact secrets, tokens, and any personal data not already in okf/.
-6. If an argument was provided, treat it as the next session's focus and
-   structure the document around it.
+1. Resume: qué se estaba haciendo, los resultados clave, los siguientes pasos
+   exactos (primero el más específico).
+2. Refiere los artefactos por ruta o URL — archivos de okf/, commits, hojas de
+   cálculo, documentos. Nunca reproduzcas su contenido.
+3. Incluye un orden de lectura "empieza aquí" para el siguiente agente
+   (normalmente: el okf/index.md del proyecto, luego los archivos de concepto
+   relevantes, luego este relevo).
+4. Recomienda qué skills debe invocar la siguiente sesión (p. ej. el skill de
+   interrogatorio del proyecto).
+5. Elimina secretos, tokens y cualquier dato personal que no esté ya en okf/.
+6. Si se dio un argumento, trátalo como el foco de la siguiente sesión y
+   estructura el documento alrededor de él.
 
-## Where to save
+## Dónde guardarlo
 
-`/tmp` directly — NOT the session scratchpad, NOT the workspace. The session
-scratchpad is scoped to this one session and won't be reachable next time;
-the whole point of a handoff is that a *different* session can find it.
-Handoffs are ephemeral by design; anything worth keeping was already flushed
-to okf/. Tell the user the file path so they can reference it in the next
-session.
+Directamente en `/tmp` — NO en el scratchpad de la sesión, NO en el espacio de
+trabajo. El scratchpad de la sesión pertenece solo a esta sesión y no será
+alcanzable la próxima vez; el punto de un relevo es que una sesión *distinta*
+pueda encontrarlo. Los relevos son efímeros por diseño; todo lo que valía la
+pena conservar ya se vació en okf/. Dile al usuario la ruta del archivo para
+que pueda referirla en la siguiente sesión.

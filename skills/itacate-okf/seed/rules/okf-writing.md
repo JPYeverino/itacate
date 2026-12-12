@@ -1,76 +1,76 @@
 ---
 type: Rule
-title: OKF writing rules
-description: How any agent writes to any OKF, global or project. Read before the first write in a session.
-summary: how any agent writes to any OKF.
+title: Reglas de escritura de OKF
+description: Cómo escribe cualquier agente en cualquier OKF, global o de proyecto. Léelo antes de la primera escritura en una sesión.
+summary: cómo escribe cualquier agente en cualquier OKF.
 enforced-by: tools/okf-check/okf-check (marked [check]), bin/okf-gen (log and marked indexes), bin/okf-commit (publishing); the rest is agent judgment
 ---
 
-# OKF writing rules
+# Reglas de escritura de OKF
 
-OKF states what is true now. Agents write it without asking; the operator owns it.
-After every write, tell the operator in one line: `OKF: <action> <path> — <what>`.
-Types are defined in [glossary](../glossary.md).
+OKF dice lo que es cierto ahora. Los agentes lo escriben sin preguntar; el operador es su dueño.
+Después de cada escritura, avisa al operador en una línea: `OKF: <action> <path> — <what>`.
+Los tipos se definen en el [glosario](../glossary.md).
 
-## Files
+## Archivos
 
-- If something exists and can be named → it gets its own file, one concept per file.
-- If writing a file → describe what it is now; never how it was found. [check: story phrases]
-- If a thing changes → rewrite its file in place; no "update" paragraphs.
-- Every file has a `type`. [check]
-- If a `type` is new → reuse an existing one if it fits; otherwise add it to the glossary in the same write. [check]
-- If two types blur → merge them and record a decision.
+- Si algo existe y se puede nombrar → tiene su propio archivo, un concepto por archivo.
+- Si escribes un archivo → describe lo que es ahora; nunca cómo se encontró. [check: story phrases]
+- Si una cosa cambia → reescribe su archivo en el mismo lugar; sin párrafos de "actualización".
+- Todo archivo tiene un `type`. [check]
+- Si un `type` es nuevo → reutiliza uno existente si encaja; si no, agrégalo al glosario en la misma escritura. [check]
+- Si dos tipos se confunden → únelos y registra una decisión.
 
-## Scope
+## Alcance
 
-- Swap the nouns: still true → `~/.okf/`; otherwise the project's `okf/`. Unsure → project.
-- Knowledge moves only up, rewritten general, never copied. Global never links down to a project.
-- Plans, PRDs and technical designs stay out of OKF; what's true after the work goes in.
+- Intercambia los sustantivos: sigue siendo cierto → `~/.okf/`; si no, el `okf/` del proyecto. Con duda → proyecto.
+- El conocimiento solo sube, reescrito en general, nunca copiado. El global nunca enlaza hacia abajo, a un proyecto.
+- Los planes, PRD y diseños técnicos se quedan fuera de OKF; entra lo que es cierto después del trabajo.
 
 
-## Decisions
+## Decisiones
 
-- If a change is hard to reverse AND surprising without context AND weighed real alternatives → record a decision.
-- One file per decision: `decisions/NNNN-slug.md`, listed in `decisions/index.md`. [check: name]
-- Body: about one line — what's true now, what it replaced, why. At most 6 lines unless superseded. [check]
-- Heading starts with the file's number: `# NNNN — title`. [check]
-- If a concept was shaped by a decision → link to it.
-- If the why needs a paragraph → it's a concept; give it a file and link it.
+- Si un cambio es difícil de revertir Y sorprende sin contexto Y sopesó alternativas reales → registra una decisión.
+- Un archivo por decisión: `decisions/NNNN-slug.md`, listado en `decisions/index.md`. [check: name]
+- Cuerpo: más o menos una línea — qué es cierto ahora, qué reemplazó, por qué. Máximo 6 líneas, a menos que haya sido reemplazada. [check]
+- El encabezado empieza con el número del archivo: `# NNNN — title`. [check]
+- Si una decisión le dio forma a un concepto → enlázala.
+- Si el porqué necesita un párrafo → es un concepto; dale un archivo y enlázalo.
 
-## Publishing (~/.okf)
+## Publicación (~/.okf)
 
-- After every write to `~/.okf` → `~/.okf/bin/okf-commit -m "<what>" <paths this session wrote>`. Name only your own files; a deleted file is named too.
-- Never `git add`, `commit` or `push` in `~/.okf` by hand: many sessions on several machines share that checkout.
-- If okf-commit reports a conflict → nothing was pushed; pull, redo the edit on the new text, rerun.
+- Después de cada escritura en `~/.okf` → `~/.okf/bin/okf-commit -m "<what>" <paths this session wrote>`. Nombra solo tus propios archivos; un archivo borrado también se nombra.
+- Nunca hagas `git add`, `commit` ni `push` a mano en `~/.okf`: muchas sesiones en varias máquinas comparten ese checkout.
+- Si okf-commit reporta un conflicto → no se hizo push de nada; haz pull, rehaz la edición sobre el texto nuevo, vuelve a correrlo.
 
-## Log
+## Bitácora
 
-- One `log.md`, at the OKF root. [check]
-- Every add, modify or delete → one line: `YYYY-MM-DD · added|modified|deleted · path`. [check]
-- If the root index carries the `okf-gen` marker → `bin/okf-gen` writes the log from git history; never edit it.
-- No explanations; the why belongs in a decision.
-- Lines older than 60 days get deleted; git keeps the history. [check]
+- Un solo `log.md`, en la raíz del OKF. [check]
+- Cada alta, modificación o borrado → una línea: `YYYY-MM-DD · added|modified|deleted · path`. [check]
+- Si el índice raíz lleva el marcador `okf-gen` → `bin/okf-gen` escribe la bitácora a partir del historial de git; nunca la edites.
+- Sin explicaciones; el porqué va en una decisión.
+- Las líneas de más de 60 días se borran; git guarda el historial. [check]
 
-## Index
+## Índice
 
-- If the root index carries the `okf-gen` marker → every file states a one-line `summary:` in its frontmatter and `bin/okf-gen` writes the lines between the markers; never edit them by hand. [check: summary]
-- Every file is listed in exactly one index, one line and a link per entry. [check: listed, one line]
-- The root index lists everything except decisions; `decisions/` always has its own index and the root keeps one line for it. Over 150 lines → a folder gets its own `index.md`; the root keeps one line for that folder plus keywords. [check: size]
-- If a file is added, renamed or deleted → its index line changes in the same write.
-- If deleting an index would lose facts → move them into concept files.
-- An entry marked **IMPORTANT** is read before the action it names.
+- Si el índice raíz lleva el marcador `okf-gen` → cada archivo declara un `summary:` de una línea en su frontmatter y `bin/okf-gen` escribe las líneas entre los marcadores; nunca las edites a mano. [check: summary]
+- Cada archivo está listado en exactamente un índice, una línea y un enlace por entrada. [check: listed, one line]
+- El índice raíz lista todo menos las decisiones; `decisions/` siempre tiene su propio índice y la raíz le guarda una línea. Más de 150 líneas → una carpeta recibe su propio `index.md`; la raíz guarda una línea para esa carpeta más palabras clave. [check: size]
+- Si un archivo se agrega, se renombra o se borra → su línea del índice cambia en la misma escritura.
+- Si borrar un índice perdería datos → muévelos a archivos de concepto.
+- Una entrada marcada **IMPORTANT** se lee antes de la acción que nombra.
 
-## Glossary
+## Glosario
 
-- A word needed to understand something, fitting one line → glossary. [check: one line]
-- If it outgrows one line → it becomes a concept file; the line becomes a link.
+- Una palabra necesaria para entender algo, que cabe en una línea → glosario. [check: one line]
+- Si ya no cabe en una línea → se vuelve un archivo de concepto; la línea se vuelve un enlace.
 
 ## Flow
 
-- If a process has steps, handoffs or branches → it gets a Flow file with a Mermaid diagram.
-- If prose and diagram disagree → the diagram wins; fix the prose.
-- If the diagram changes → log line; decision if the gates hold.
+- Si un proceso tiene pasos, relevos o ramas → recibe un archivo Flow con un diagrama Mermaid.
+- Si la prosa y el diagrama no coinciden → gana el diagrama; arregla la prosa.
+- Si el diagrama cambia → línea en la bitácora; decisión si se cumplen las condiciones.
 
 ## Rule
 
-- Every Rule file states `enforced-by`: a check's path, or `judgment`. [check]
+- Todo archivo Rule declara `enforced-by`: la ruta de una revisión, o `judgment`. [check]

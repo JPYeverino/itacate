@@ -1,51 +1,57 @@
 ---
 name: itacate-okf
-description: How to read and write OKF, a typed markdown memory in ~/.okf (and okf/ in each project). Use before the first write to any okf/ folder in a session, when the user asks about OKF or agent memory that persists across sessions, or when ~/.okf is missing and the user needs the setup command.
+description: Cómo leer y escribir OKF, una memoria tipada en markdown en ~/.okf (y okf/ en cada proyecto). Úsalo antes de la primera escritura a cualquier carpeta okf/ en una sesión, cuando el usuario pregunte por OKF o por memoria de agente que persiste entre sesiones, o cuando falte ~/.okf y el usuario necesite el comando de configuración inicial.
 ---
 
 # itacate-okf
 
-OKF states what is true now: how work gets done, what exists, what went wrong
-and why. The user owns it; agents keep it current as they work. One concept per
-file, each with a `type`, each listed in an index by one line. A session reads
-the index and opens a file only when the task touches it.
+OKF dice lo que es cierto ahora: cómo se hace el trabajo, qué existe, qué salió
+mal y por qué. El usuario es su dueño; los agentes lo mantienen al día mientras
+trabajan. Un concepto por archivo, cada uno con un `type`, cada uno listado en
+un índice con una línea. Una sesión lee el índice y abre un archivo solo cuando
+la tarea lo toca.
 
-## Setup belongs to the person
+## La configuración inicial es de la persona
 
-This skill does not set anything up by itself. Setup is one command the person
-runs, described in the bundle's README: `scripts/okf-init` in this folder, first
-with `--dry-run`. It creates `~/.okf` and prints a few lines for the person to
-paste into their agent's instruction file.
+Este skill no configura nada por sí solo. La configuración inicial es un comando
+que corre la persona, descrito en el README del paquete: `scripts/okf-init` en
+esta carpeta, primero con `--dry-run`. Crea `~/.okf` e imprime unas líneas para
+que la persona las pegue en el archivo de instrucciones de su agente.
 
-- `~/.okf` is missing → say so and point the person to that command. Run it only
-  when they ask you to, and show them the `--dry-run` output first.
-- Never add or change lines in an instruction file (`AGENTS.md`, `CLAUDE.md` or
-  the agent's own). Show the lines in `entry-point.md`; the person pastes them.
-- Asked whether the setup is healthy → `scripts/okf-init --doctor` only reads and
-  reports.
+- Falta `~/.okf` → dilo y señala ese comando a la persona. Córrelo solo cuando
+  te lo pida, y muéstrale primero la salida de `--dry-run`.
+- Nunca agregues ni cambies líneas en un archivo de instrucciones (`AGENTS.md`,
+  `CLAUDE.md` o el del propio agente). Muestra las líneas de `entry-point.md`;
+  la persona las pega.
+- Te preguntan si la configuración está sana → `scripts/okf-init --doctor` solo
+  lee y reporta.
 
-## Writing
+## Escribir
 
-- Before the first write in a session, read `~/.okf/rules/okf-writing.md`.
-- Scope: swap the nouns. Still true → `~/.okf/`. Otherwise the project's `okf/`.
-- Give every file a `type` from `~/.okf/glossary.md` and a one-line `summary:`.
-- Never edit `log.md` or the lines between `okf-gen` markers in an index.
+- Antes de la primera escritura en una sesión, lee `~/.okf/rules/okf-writing.md`.
+- Alcance: intercambia los sustantivos. Sigue siendo cierto → `~/.okf/`. Si no,
+  el `okf/` del proyecto.
+- Da a cada archivo un `type` de `~/.okf/glossary.md` y un `summary:` de una
+  línea.
+- Nunca edites `log.md` ni las líneas entre los marcadores `okf-gen` de un
+  índice.
 
-## After a write to ~/.okf
+## Después de escribir en ~/.okf
 
-Nothing leaves the machine unless the person added a git remote to `~/.okf`
-themselves; `okf-init` never adds one. With a remote, say what was pushed.
+Nada sale de la máquina a menos que la persona misma haya agregado un remoto de
+git a `~/.okf`; `okf-init` nunca agrega uno. Con un remoto, di a qué se le hizo
+push.
 
-- `~/.okf` has an `origin` remote → `~/.okf/bin/okf-commit -m "<what>" <your paths>`.
-- No remote → in `~/.okf`: `bin/okf-gen`, then `tools/okf-check/okf-check .`,
-  then `git add` your paths plus `log.md` and `index.md`, and commit.
-- Errors from `okf-check` are fixed before anything else.
+- `~/.okf` tiene un remoto `origin` → `~/.okf/bin/okf-commit -m "<what>" <your paths>`.
+- Sin remoto → en `~/.okf`: `bin/okf-gen`, luego `tools/okf-check/okf-check .`,
+  luego `git add` de tus rutas más `log.md` e `index.md`, y haz commit.
+- Los errores de `okf-check` se arreglan antes que cualquier otra cosa.
 
-## A project's okf/
+## El okf/ de un proyecto
 
-Follow `~/.okf/playbooks/okf-project-setup.md`.
+Sigue `~/.okf/playbooks/okf-project-setup.md`.
 
-## Limits to state honestly
+## Límites que se dicen con honestidad
 
-- Nothing runs `okf-check` on its own; run it after each write.
-- Do not edit this skill's folder; an update replaces it.
+- Nada corre `okf-check` por sí solo; córrelo después de cada escritura.
+- No edites la carpeta de este skill; una actualización la reemplaza.

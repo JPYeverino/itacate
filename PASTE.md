@@ -1,110 +1,112 @@
-# OKF, for an agent with no skills folder (v0.2.3)
+# OKF, para un agente sin carpeta de skills (v0.3.0)
 
-Paste this whole file into a chat with your agent and say: "Remember these rules
-and follow them whenever you write notes for me."
+Pega este archivo completo en un chat con tu agente y di: "Recuerda estas reglas
+y síguelas cada vez que escribas notas para mí."
 
-This is the rules-only form. Nothing is installed: no scripts run, nothing checks
-the writing, and the agent keeps the knowledge wherever it keeps memory. If your
-agent has a skills folder, install the real bundle (see README).
+Esta es la forma de solo reglas. No se instala nada: no corre ningún script,
+nada revisa la escritura, y el agente guarda el conocimiento donde guarde su
+memoria. Si tu agente tiene una carpeta de skills, instala el paquete real (ve
+el README).
 
-Whether an agent keeps pasted rules across chats is up to that agent; for Muse this
-rests on third-party guides and has not been tested here.
+Que un agente conserve reglas pegadas de un chat a otro depende de ese agente;
+para Muse esto se apoya en guías de terceros y no se ha probado aquí.
 
-OKF is a memory your agent writes as it works: what is true now, how work gets
-done, and what went wrong and why. One concept per file, each with a type, each
-listed in an index with one line. The index is all the agent reads at the start;
-it opens a file only when the task touches it.
+OKF es una memoria que tu agente escribe mientras trabaja: qué es cierto ahora,
+cómo se hace el trabajo, y qué salió mal y por qué. Un concepto por archivo,
+cada uno con un tipo, cada uno listado en un índice con una línea. El índice es
+todo lo que el agente lee al inicio; abre un archivo solo cuando la tarea lo
+toca.
 
 ---
 
-# OKF writing rules
+# Reglas de escritura de OKF
 
-OKF states what is true now. Agents write it without asking; the operator owns it.
-After every write, tell the operator in one line: `OKF: <action> <path> — <what>`.
-Types are defined in [glossary](../glossary.md).
+OKF dice lo que es cierto ahora. Los agentes lo escriben sin preguntar; el operador es su dueño.
+Después de cada escritura, avisa al operador en una línea: `OKF: <action> <path> — <what>`.
+Los tipos se definen en el [glosario](../glossary.md).
 
-## Files
+## Archivos
 
-- If something exists and can be named → it gets its own file, one concept per file.
-- If writing a file → describe what it is now; never how it was found. [check: story phrases]
-- If a thing changes → rewrite its file in place; no "update" paragraphs.
-- Every file has a `type`. [check]
-- If a `type` is new → reuse an existing one if it fits; otherwise add it to the glossary in the same write. [check]
-- If two types blur → merge them and record a decision.
+- Si algo existe y se puede nombrar → tiene su propio archivo, un concepto por archivo.
+- Si escribes un archivo → describe lo que es ahora; nunca cómo se encontró. [check: story phrases]
+- Si una cosa cambia → reescribe su archivo en el mismo lugar; sin párrafos de "actualización".
+- Todo archivo tiene un `type`. [check]
+- Si un `type` es nuevo → reutiliza uno existente si encaja; si no, agrégalo al glosario en la misma escritura. [check]
+- Si dos tipos se confunden → únelos y registra una decisión.
 
-## Scope
+## Alcance
 
-- Swap the nouns: still true → `~/.okf/`; otherwise the project's `okf/`. Unsure → project.
-- Knowledge moves only up, rewritten general, never copied. Global never links down to a project.
-- Plans, PRDs and technical designs stay out of OKF; what's true after the work goes in.
+- Intercambia los sustantivos: sigue siendo cierto → `~/.okf/`; si no, el `okf/` del proyecto. Con duda → proyecto.
+- El conocimiento solo sube, reescrito en general, nunca copiado. El global nunca enlaza hacia abajo, a un proyecto.
+- Los planes, PRD y diseños técnicos se quedan fuera de OKF; entra lo que es cierto después del trabajo.
 
 
-## Decisions
+## Decisiones
 
-- If a change is hard to reverse AND surprising without context AND weighed real alternatives → record a decision.
-- One file per decision: `decisions/NNNN-slug.md`, listed in `decisions/index.md`. [check: name]
-- Body: about one line — what's true now, what it replaced, why. At most 6 lines unless superseded. [check]
-- Heading starts with the file's number: `# NNNN — title`. [check]
-- If a concept was shaped by a decision → link to it.
-- If the why needs a paragraph → it's a concept; give it a file and link it.
+- Si un cambio es difícil de revertir Y sorprende sin contexto Y sopesó alternativas reales → registra una decisión.
+- Un archivo por decisión: `decisions/NNNN-slug.md`, listado en `decisions/index.md`. [check: name]
+- Cuerpo: más o menos una línea — qué es cierto ahora, qué reemplazó, por qué. Máximo 6 líneas, a menos que haya sido reemplazada. [check]
+- El encabezado empieza con el número del archivo: `# NNNN — title`. [check]
+- Si una decisión le dio forma a un concepto → enlázala.
+- Si el porqué necesita un párrafo → es un concepto; dale un archivo y enlázalo.
 
-## Log
+## Bitácora
 
-- One `log.md`, at the OKF root. [check]
-- Every add, modify or delete → one line: `YYYY-MM-DD · added|modified|deleted · path`. [check]
-- If the root index carries the `okf-gen` marker → `bin/okf-gen` writes the log from git history; never edit it.
-- No explanations; the why belongs in a decision.
-- Lines older than 60 days get deleted; git keeps the history. [check]
+- Un solo `log.md`, en la raíz del OKF. [check]
+- Cada alta, modificación o borrado → una línea: `YYYY-MM-DD · added|modified|deleted · path`. [check]
+- Si el índice raíz lleva el marcador `okf-gen` → `bin/okf-gen` escribe la bitácora a partir del historial de git; nunca la edites.
+- Sin explicaciones; el porqué va en una decisión.
+- Las líneas de más de 60 días se borran; git guarda el historial. [check]
 
-## Index
+## Índice
 
-- If the root index carries the `okf-gen` marker → every file states a one-line `summary:` in its frontmatter and `bin/okf-gen` writes the lines between the markers; never edit them by hand. [check: summary]
-- Every file is listed in exactly one index, one line and a link per entry. [check: listed, one line]
-- The root index lists everything except decisions; `decisions/` always has its own index and the root keeps one line for it. Over 150 lines → a folder gets its own `index.md`; the root keeps one line for that folder plus keywords. [check: size]
-- If a file is added, renamed or deleted → its index line changes in the same write.
-- If deleting an index would lose facts → move them into concept files.
-- An entry marked **IMPORTANT** is read before the action it names.
+- Si el índice raíz lleva el marcador `okf-gen` → cada archivo declara un `summary:` de una línea en su frontmatter y `bin/okf-gen` escribe las líneas entre los marcadores; nunca las edites a mano. [check: summary]
+- Cada archivo está listado en exactamente un índice, una línea y un enlace por entrada. [check: listed, one line]
+- El índice raíz lista todo menos las decisiones; `decisions/` siempre tiene su propio índice y la raíz le guarda una línea. Más de 150 líneas → una carpeta recibe su propio `index.md`; la raíz guarda una línea para esa carpeta más palabras clave. [check: size]
+- Si un archivo se agrega, se renombra o se borra → su línea del índice cambia en la misma escritura.
+- Si borrar un índice perdería datos → muévelos a archivos de concepto.
+- Una entrada marcada **IMPORTANT** se lee antes de la acción que nombra.
 
-## Glossary
+## Glosario
 
-- A word needed to understand something, fitting one line → glossary. [check: one line]
-- If it outgrows one line → it becomes a concept file; the line becomes a link.
+- Una palabra necesaria para entender algo, que cabe en una línea → glosario. [check: one line]
+- Si ya no cabe en una línea → se vuelve un archivo de concepto; la línea se vuelve un enlace.
 
 ## Flow
 
-- If a process has steps, handoffs or branches → it gets a Flow file with a Mermaid diagram.
-- If prose and diagram disagree → the diagram wins; fix the prose.
-- If the diagram changes → log line; decision if the gates hold.
+- Si un proceso tiene pasos, relevos o ramas → recibe un archivo Flow con un diagrama Mermaid.
+- Si la prosa y el diagrama no coinciden → gana el diagrama; arregla la prosa.
+- Si el diagrama cambia → línea en la bitácora; decisión si se cumplen las condiciones.
 
 ## Rule
 
-- Every Rule file states `enforced-by`: a check's path, or `judgment`. [check]
+- Todo archivo Rule declara `enforced-by`: la ruta de una revisión, o `judgment`. [check]
 
 ---
 
-# Glossary
+# Glosario
 
-## Types
+## Tipos
 
-- **Agreement** — a standing arrangement with someone outside: terms, parties, scope.
-- **Concept** — what a thing is now.
-- **Decision** — what changed and why, about one line; one file per decision.
-- **Flow** — a Mermaid diagram that is the contract for a process; the diagram wins over prose.
-- **Glossary** — words needed to read an OKF, one line each.
-- **Index** — what exists in a folder, one line and a link each.
-- **Issue Record** — an append-only ledger of closed issues, one line each with its lesson.
-- **Lesson** — a fact that cost something to learn.
-- **Log** — file changes, one line each: date · action · path.
-- **Map** — how concepts relate, beyond what one folder holds.
-- **Method** — how to work.
-- **Playbook** — a recipe with a known output.
-- **Reference** — an outside source: link and why it matters.
-- **Rule** — an if-then that must hold; states what enforces it.
-- **System** — a tool a business runs on (tracker, spreadsheet, app): what it holds, where it lives, its schema.
-- **Script** — card for code in `tools/`: what it does, how to run it, path.
+- **Agreement** — un arreglo vigente con alguien de fuera: términos, partes, alcance.
+- **Concept** — lo que una cosa es ahora.
+- **Decision** — qué cambió y por qué, más o menos una línea; un archivo por decisión.
+- **Flow** — un diagrama Mermaid que es el contrato de un proceso; el diagrama gana sobre la prosa.
+- **Glossary** — palabras necesarias para leer un OKF, una línea cada una.
+- **Index** — lo que existe en una carpeta, una línea y un enlace cada cosa.
+- **Issue Record** — un registro de issues cerrados al que solo se le agrega, una línea cada uno con su lección.
+- **Lesson** — un dato que costó algo aprender.
+- **Log** — cambios de archivos, una línea cada uno: fecha · acción · ruta.
+- **Map** — cómo se relacionan los conceptos, más allá de lo que contiene una carpeta.
+- **Method** — cómo trabajar.
+- **Playbook** — una receta con un resultado conocido.
+- **Reference** — una fuente externa: enlace y por qué importa.
+- **Rule** — un si-entonces que debe cumplirse; dice qué lo hace cumplir.
+- **System** — una herramienta sobre la que corre un negocio (tracker, hoja de cálculo, app): qué contiene, dónde vive, su esquema.
+- **Script** — ficha de código en `tools/`: qué hace, cómo correrlo, ruta.
 
-## Words
+## Palabras
 
-- **OKF** — the agent's memory of how the operator's work runs; agents write it, the operator owns it.
-- **binding** — a project's standing answer (partners, language, publish target), kept at the top of its `okf/index.md`.
-- **noun swap** — the scope test: still true with the nouns swapped → global OKF; otherwise project.
+- **OKF** — la memoria del agente sobre cómo corre el trabajo del operador; los agentes lo escriben, el operador es su dueño.
+- **binding** — la respuesta vigente de un proyecto (socios, idioma, destino de publicación), guardada al inicio de su `okf/index.md`.
+- **noun swap** — la prueba de alcance: sigue siendo cierto con los sustantivos intercambiados → OKF global; si no, proyecto.

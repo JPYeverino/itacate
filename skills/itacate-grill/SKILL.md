@@ -1,52 +1,60 @@
 ---
 name: itacate-grill
-description: Relentless one-question-at-a-time interview that tests a plan against what OKF already knows, before acting, and writes what settles into OKF as it settles. Use when planning something, sharpening a decision, exploring a business or domain, or when the user asks to be grilled.
+description: Interrogatorio implacable, una pregunta a la vez, que pone a prueba un plan contra lo que OKF ya sabe, antes de actuar, y escribe en OKF lo que queda resuelto conforme se resuelve. Úsalo cuando el usuario está planeando algo, quiere afinar una decisión, explorar un negocio o un dominio, o cuando pide que lo interroguen ("interrógame", "cuestiona mi plan", "hazme preguntas difíciles").
 ---
 
-# itacate-grill: grill with OKF
+# itacate-grill: interrogar con OKF
 
-Interview the user about a plan until shared understanding is reached, testing it
-against what OKF already holds — before acting, so nothing has to be reconciled
-afterward.
+Entrevista al usuario sobre un plan hasta llegar a un entendimiento compartido,
+poniéndolo a prueba contra lo que OKF ya contiene — antes de actuar, para que
+no haya nada que reconciliar después.
 
-## Before the first question
+## Antes de la primera pregunta
 
-- The global and project OKF indexes are loaded at session start. Open every
-  listed file the plan touches; those are the facts the plan must survive.
-- Bindings (partners, language, publish target) are at the top of the project's
-  `okf/index.md`. Never ask what a binding already answers.
+- Los índices de OKF, el global y el del proyecto, se cargan al inicio de la
+  sesión. Abre cada archivo listado que el plan toque; esos son los hechos a
+  los que el plan debe sobrevivir.
+- Los bindings (socios, idioma, destino de publicación) están al inicio del
+  `okf/index.md` del proyecto. Nunca preguntes lo que un binding ya responde.
 
-## Interview loop
+## Ciclo de la entrevista
 
-- Ask ONE question at a time. Never batch questions.
-- Every question carries a recommended answer and the reason for it.
-- Research discoverable facts yourself (files, Drive, web) — only judgment calls
-  and preferences go to the user.
-- Challenge vague or overloaded terms at once; propose the canonical term.
-- Test boundaries with concrete scenarios
-  ("A client returns unsold product — which log records that, and as what?").
-- If the plan contradicts OKF, say so and name the file.
-- Do not act on conclusions until the user confirms shared understanding.
+- Haz UNA pregunta a la vez. Nunca juntes preguntas.
+- Cada pregunta lleva una respuesta recomendada y la razón.
+- Investiga tú mismo los hechos que se pueden averiguar (archivos, Drive, web)
+  — al usuario solo le llegan las decisiones de criterio y las preferencias.
+- Cuestiona de inmediato los términos vagos o sobrecargados; propón el término
+  canónico.
+- Prueba los límites con escenarios concretos
+  ("Un cliente devuelve producto sin vender — ¿qué bitácora lo registra, y
+  como qué?").
+- Si el plan contradice a OKF, dilo y nombra el archivo.
+- No actúes sobre las conclusiones hasta que el usuario confirme el
+  entendimiento compartido.
 
-## Capture
+## Captura
 
-Write into OKF the moment an answer settles — never as a batch at the end —
-following `~/.okf/rules/okf-writing.md` (read it before the first write).
+Escribe en OKF en el momento en que una respuesta queda resuelta — nunca en
+lote al final — siguiendo `~/.okf/rules/okf-writing.md` (léelo antes de la
+primera escritura).
 
-## When the plan settles
+## Cuando el plan queda resuelto
 
-Once the operator confirms shared understanding, run the `itacate-second-opinion` skill on the
-plan (written to a file first). Its review goes to the operator before anything is acted on.
+Una vez que el operador confirme el entendimiento compartido, corre el skill
+`itacate-second-opinion` sobre el plan (escrito primero en un archivo). Su
+revisión le llega al operador antes de que se actúe sobre cualquier cosa.
 
-## Publish for humans
+## Publicar para humanos
 
-After a session that materially changes a project's `okf/`, regenerate the
-partner-readable document named in its bindings: plain language, the partner's
-language, no frontmatter or jargon, headed "generated from okf/ on <date>".
-The document is a copy; git is the source of truth. Never edit it directly.
+Después de una sesión que cambie de fondo el `okf/` de un proyecto, regenera el
+documento legible para los socios que se nombra en sus bindings: lenguaje
+llano, el idioma del socio, sin frontmatter ni jerga, con el encabezado
+"generado a partir de okf/ el <fecha>". El documento es una copia; git es la
+fuente de verdad. Nunca lo edites directamente.
 
-## No bindings yet
+## Aún sin bindings
 
-If the project's `okf/index.md` has no Bindings section, offer at the end of the
-first session to add one with the standing answers that emerged. New project with
-no `okf/` at all → follow `~/.okf/playbooks/okf-project-setup.md`.
+Si el `okf/index.md` del proyecto no tiene una sección Bindings, ofrece al
+final de la primera sesión agregar una con las respuestas permanentes que
+surgieron. Proyecto nuevo sin ningún `okf/` → sigue
+`~/.okf/playbooks/okf-project-setup.md`.
