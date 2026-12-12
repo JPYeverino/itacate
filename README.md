@@ -5,10 +5,42 @@ every session and writes as it works: what is true now, how work gets done, what
 went wrong and why. One index line per file; a file is opened only when the task
 touches it. Scripts keep it clean, so the agent writes without asking.
 
-Version 0.3.1. See [CHANGELOG.md](CHANGELOG.md).
+Version 0.3.2. See [CHANGELOG.md](CHANGELOG.md).
 
 This is the English edition (branch `en`, tags ending in `-en`). The main edition
 is in Spanish, on the `main` branch.
+
+## What it looks like
+
+Fictional example. The index is one line per file; the agent opens a file only
+when the task touches it:
+
+```md
+## Playbooks
+- `playbooks/deploy-the-shop-site.md` — build, preview link, owner approves, production; DNS stays grey-cloud.
+- `playbooks/weekly-orders.md` — Monday export, check totals against the bank, send the summary.
+
+## Lessons
+- `lessons/preview-links-expire.md` — a preview link older than a day shows a stale build; regenerate before sending.
+```
+
+And one file behind a line — what is true now, in the owner's words:
+
+```md
+---
+type: Lesson
+title: Preview links expire
+summary: a preview link older than a day shows a stale build; regenerate before sending.
+---
+
+# Preview links expire
+
+A preview link shows the build from when it was created. Sending yesterday's
+link sends yesterday's site. Regenerate the link in the same message that
+asks for approval.
+```
+
+Next session, the agent already knows this. Nobody re-explains it.
 
 ## Install
 
@@ -17,14 +49,14 @@ Needs Node.js 22.20 or later (for the open `skills` installer), Python 3 and git
 **See what is in it, install nothing:**
 
 ```sh
-npx skills add JPYeverino/itacate@v0.3.1-en --list
+npx skills add JPYeverino/itacate@v0.3.2-en --list
 ```
 
 **Try it first in a throwaway folder** (no `-g`, so it only lands in that folder):
 
 ```sh
 mkdir /tmp/itacate-trial && cd /tmp/itacate-trial
-npx skills add JPYeverino/itacate@v0.3.1-en --skill '*' -a claude-code -y
+npx skills add JPYeverino/itacate@v0.3.2-en --skill '*' -a claude-code -y
 ```
 
 **Install for all your projects**, pinned to this release. At a terminal the
@@ -32,7 +64,7 @@ installer asks which agents and skills; an agent, CI job or script has no
 terminal to answer with, so name them and add `-y`:
 
 ```sh
-npx skills add JPYeverino/itacate@v0.3.1-en -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
+npx skills add JPYeverino/itacate@v0.3.2-en -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
 ```
 
 Replace the `-a` names with your agent's. Without `--skill`, `-a` and `-y` the
@@ -41,7 +73,7 @@ installer stops at a picker and installs nothing when no terminal is attached.
 **Check that what you got is what was released:**
 
 ```sh
-git clone --depth 1 --branch v0.3.1-en https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
+git clone --depth 1 --branch v0.3.2-en https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
 ```
 
 ## Muse (instructions for the agent)
@@ -62,7 +94,7 @@ confirm it on yours.
 
    ```sh
    rm -rf /tmp/itacate
-   git clone --depth 1 --branch v0.3.1-en https://github.com/JPYeverino/itacate /tmp/itacate
+   git clone --depth 1 --branch v0.3.2-en https://github.com/JPYeverino/itacate /tmp/itacate
    cd /tmp/itacate && shasum -a 256 -c SHA256SUMS
    mkdir -p ~/workspace/custom-skills
    rm -rf ~/workspace/custom-skills/itacate-*
@@ -177,6 +209,12 @@ Owning the repository does not make it safe to follow, so:
 - They never tell the agent to ignore its rules or yours, to send your context
   anywhere, to run a downloaded script on its own, or to edit its instruction file.
 - An agent that refuses to install this until you approve is doing its job.
+- Current audit status, from the installer's audit on 2026-12-11/12 (not
+  re-run since): Snyk flags `itacate-okf` critical (2 issues),
+  `itacate-grill` and `itacate-second-opinion` medium, `itacate-handoff` low;
+  Gen says safe, Socket reports 0 alerts. Expect a careful agent to stop and
+  ask its owner before installing; that refusal is the expected path, not a
+  sign the package is broken. Details: https://skills.sh/JPYeverino/itacate
 
 ## Uninstall
 

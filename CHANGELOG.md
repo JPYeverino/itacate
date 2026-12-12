@@ -3,6 +3,22 @@
 For people who installed the bundle. A **Breaking** entry carries an
 **Action required** line with the exact step to run.
 
+## 0.3.2
+
+### Added
+- The seed index records the writing language as a binding: the Spanish
+  edition's OKF is written in Spanish, the English edition's in English.
+  Conversation can be any language; files stay in the bound language unless
+  the owner changes the line. Existing `~/.okf/index.md` files are never
+  overwritten, so add the line by hand to adopt it.
+- `okf-check` knows Spanish storytelling phrases too; the 0.3.0 limit is
+  gone. English behavior is unchanged.
+- README: current audit status in the trust model (Snyk critical on
+  `itacate-okf` as of 2026-12-11/12), and a fictional example of a filled
+  index and one lesson file.
+- `CONTRIBUTING.md` and a CI workflow that verifies checksums and runs setup
+  in a throwaway home on every push and pull request.
+
 ## 0.3.1
 
 ### Added

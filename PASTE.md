@@ -1,4 +1,4 @@
-# OKF, for an agent with no skills folder (v0.3.1)
+# OKF, for an agent with no skills folder (v0.3.2)
 
 Paste this whole file into a chat with your agent and say: "Remember these rules
 and follow them whenever you write notes for me."
