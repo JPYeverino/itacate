@@ -3,6 +3,22 @@
 For people who installed the bundle. A **Breaking** entry carries an
 **Action required** line with the exact step to run.
 
+## 0.3.1
+
+### Added
+- README: "No remote yet? Add one later" — start local with the seed, then
+  connect an empty private GitHub repo with a write deploy key; on Muse, SSH
+  egress to Ask and the explicit ssh identity. First push is plain git;
+  `okf-commit` publishes after `main` exists on the remote.
+
+### Fixed
+- README Muse claims: the copy path, `okf-init`, SSH clone, skill symlinks
+  and an `okf-commit` push were run and verified in the author's Muse VM on
+  2026-12-12; the README and agent table no longer say "reported, not run".
+- `PASTE.md`: the glossary link from the writing rule pointed at
+  `../glossary.md`, which does not exist at the bundle root; it now points at
+  the glossary appended in the same file.
+
 ## 0.3.0
 
 ### Breaking

@@ -1,4 +1,4 @@
-# OKF, for an agent with no skills folder (v0.3.0)
+# OKF, for an agent with no skills folder (v0.3.1)
 
 Paste this whole file into a chat with your agent and say: "Remember these rules
 and follow them whenever you write notes for me."
@@ -21,7 +21,7 @@ it opens a file only when the task touches it.
 
 OKF states what is true now. Agents write it without asking; the operator owns it.
 After every write, tell the operator in one line: `OKF: <action> <path> — <what>`.
-Types are defined in [glossary](../glossary.md).
+Types are defined in the glossary below.
 
 ## Files
 
