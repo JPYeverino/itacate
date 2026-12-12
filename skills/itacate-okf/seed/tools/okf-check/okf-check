@@ -29,11 +29,20 @@ STORY_PHRASES = [
     "originally", "used to be", "months ago", "weeks ago",
     "correction of", "correction (",
     # Spanish equivalents: a Spanish OKF states what is true now too.
-    "descubrimos", "encontramos que", "nos dimos cuenta", "decidimos",
-    "notamos que", "resultó que", "se usó por primera vez", "luego decidimos",
-    "observado en la primera", "en aquel entonces", "terminamos por",
-    "se decidió", "originalmente", "solía ser", "hace meses",
-    "hace semanas", "corrección de", "corrección (",
+    # Spanish narrates discovery impersonally (se + verb), so those forms
+    # are listed beside the first-person ones. "then we" has no equivalent:
+    # luego/después/entonces are procedural sequencing, not story.
+    "descubrimos", "se descubrió que", "encontramos que", "se encontró que",
+    "nos dimos cuenta", "se dio cuenta", "decidimos", "se decidió",
+    "notamos que", "nos percatamos", "se notó que",
+    "resultó que", "resultó ser",
+    "se usó por primera vez", "usado por primera vez", "usamos por primera vez",
+    "se observó", "en aquel entonces", "en ese entonces",
+    "terminamos por", "acabamos por", "terminó siendo", "acabó siendo",
+    "originalmente", "solía", "solíamos", "antes era",
+    "hace meses", "hace unos meses", "meses atrás",
+    "hace semanas", "hace unas semanas", "semanas atrás",
+    "corrección de", "corrección (", "correccion de", "correccion (",
 ]
 STORY_RE = re.compile(r"\b(" + "|".join(re.escape(p) for p in STORY_PHRASES) + r")\b", re.I)
 

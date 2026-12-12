@@ -3,6 +3,15 @@
 For people who installed the bundle. A **Breaking** entry carries an
 **Action required** line with the exact step to run.
 
+## 0.3.3
+
+### Fixed
+- `okf-check` Spanish story phrases: the 0.3.2 list missed the impersonal
+  forms Spanish actually narrates with (`se descubrió que`, `se encontró
+  que`, `se observó`, `terminó siendo`, `hace unos meses`, accentless
+  `correccion`). The full equivalent list ships now; English behavior is
+  unchanged and the author's own OKF still passes with no false positives.
+
 ## 0.3.2
 
 ### Added

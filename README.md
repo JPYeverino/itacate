@@ -5,7 +5,7 @@ every session and writes as it works: what is true now, how work gets done, what
 went wrong and why. One index line per file; a file is opened only when the task
 touches it. Scripts keep it clean, so the agent writes without asking.
 
-Version 0.3.2. See [CHANGELOG.md](CHANGELOG.md).
+Version 0.3.3. See [CHANGELOG.md](CHANGELOG.md).
 
 This is the English edition (branch `en`, tags ending in `-en`). The main edition
 is in Spanish, on the `main` branch.
@@ -49,14 +49,14 @@ Needs Node.js 22.20 or later (for the open `skills` installer), Python 3 and git
 **See what is in it, install nothing:**
 
 ```sh
-npx skills add JPYeverino/itacate@v0.3.2-en --list
+npx skills add JPYeverino/itacate@v0.3.3-en --list
 ```
 
 **Try it first in a throwaway folder** (no `-g`, so it only lands in that folder):
 
 ```sh
 mkdir /tmp/itacate-trial && cd /tmp/itacate-trial
-npx skills add JPYeverino/itacate@v0.3.2-en --skill '*' -a claude-code -y
+npx skills add JPYeverino/itacate@v0.3.3-en --skill '*' -a claude-code -y
 ```
 
 **Install for all your projects**, pinned to this release. At a terminal the
@@ -64,7 +64,7 @@ installer asks which agents and skills; an agent, CI job or script has no
 terminal to answer with, so name them and add `-y`:
 
 ```sh
-npx skills add JPYeverino/itacate@v0.3.2-en -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
+npx skills add JPYeverino/itacate@v0.3.3-en -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
 ```
 
 Replace the `-a` names with your agent's. Without `--skill`, `-a` and `-y` the
@@ -73,7 +73,7 @@ installer stops at a picker and installs nothing when no terminal is attached.
 **Check that what you got is what was released:**
 
 ```sh
-git clone --depth 1 --branch v0.3.2-en https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
+git clone --depth 1 --branch v0.3.3-en https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
 ```
 
 ## Muse (instructions for the agent)
@@ -94,7 +94,7 @@ confirm it on yours.
 
    ```sh
    rm -rf /tmp/itacate
-   git clone --depth 1 --branch v0.3.2-en https://github.com/JPYeverino/itacate /tmp/itacate
+   git clone --depth 1 --branch v0.3.3-en https://github.com/JPYeverino/itacate /tmp/itacate
    cd /tmp/itacate && shasum -a 256 -c SHA256SUMS
    mkdir -p ~/workspace/custom-skills
    rm -rf ~/workspace/custom-skills/itacate-*
