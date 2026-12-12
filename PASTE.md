@@ -1,4 +1,4 @@
-# OKF, para un agente sin carpeta de skills (v0.3.0)
+# OKF, para un agente sin carpeta de skills (v0.3.1)
 
 Pega este archivo completo en un chat con tu agente y di: "Recuerda estas reglas
 y síguelas cada vez que escribas notas para mí."
@@ -23,7 +23,7 @@ toca.
 
 OKF dice lo que es cierto ahora. Los agentes lo escriben sin preguntar; el operador es su dueño.
 Después de cada escritura, avisa al operador en una línea: `OKF: <action> <path> — <what>`.
-Los tipos se definen en el [glosario](../glossary.md).
+Los tipos se definen en el glosario de abajo.
 
 ## Archivos
 

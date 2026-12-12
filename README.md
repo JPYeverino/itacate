@@ -6,7 +6,7 @@ trabajo, qué salió mal y por qué. Una línea de índice por archivo; un archi
 abre solo cuando la tarea lo toca. Unos scripts la mantienen limpia, así que el
 agente escribe sin preguntar.
 
-Versión 0.3.0. Ve [CHANGELOG.md](CHANGELOG.md).
+Versión 0.3.1. Ve [CHANGELOG.md](CHANGELOG.md).
 
 Esta es la edición en español, la principal. English: [README.en.md](README.en.md).
 
@@ -18,14 +18,14 @@ Python 3 y git.
 **Ve qué trae, sin instalar nada:**
 
 ```sh
-npx skills add JPYeverino/itacate@v0.3.0 --list
+npx skills add JPYeverino/itacate@v0.3.1 --list
 ```
 
 **Pruébalo primero en una carpeta desechable** (sin `-g`, así que solo cae en esa carpeta):
 
 ```sh
 mkdir /tmp/itacate-trial && cd /tmp/itacate-trial
-npx skills add JPYeverino/itacate@v0.3.0 --skill '*' -a claude-code -y
+npx skills add JPYeverino/itacate@v0.3.1 --skill '*' -a claude-code -y
 ```
 
 **Instala para todos tus proyectos**, fijado a esta versión. En una terminal el
@@ -33,7 +33,7 @@ instalador pregunta qué agentes y qué skills; un agente, un job de CI o un scr
 no tiene terminal con la cual responder, así que nómbralos y agrega `-y`:
 
 ```sh
-npx skills add JPYeverino/itacate@v0.3.0 -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
+npx skills add JPYeverino/itacate@v0.3.1 -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
 ```
 
 Cambia los nombres de `-a` por los de tu agente. Sin `--skill`, `-a` y `-y` el
@@ -43,17 +43,18 @@ conectada.
 **Revisa que lo que recibiste es lo que se publicó:**
 
 ```sh
-git clone --depth 1 --branch v0.3.0 https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
+git clone --depth 1 --branch v0.3.1 https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
 ```
 
 ## Muse (instrucciones para el agente)
 
 El instalador `skills` no tiene destino para Muse: no pases `-a muse`, y
-`-a claude-code` pone los skills en `~/.claude/skills/`, que Muse no indexa. Un
-agente de Muse reportó el 2026-12-12 que encuentra los skills en
-`~/workspace/custom-skills/<name>/SKILL.md`. Los pasos de abajo salen de ese
-reporte; el autor no tiene Muse y no los ha corrido. El paso 3 es como lo
-averiguas.
+`-a claude-code` pone los skills en `~/.claude/skills/`, que Muse no indexa.
+Muse encuentra los skills en `~/workspace/custom-skills/<name>/SKILL.md`. Los
+pasos de abajo se corrieron en la VM de Muse del autor el 2026-12-12: la ruta
+de copia, la búsqueda de skills encontrando los cuatro, `okf-init`, un clon por
+SSH de un repo OKF privado, los symlinks de skills y un push con `okf-commit`.
+El paso 3 es como lo confirmas en el tuyo.
 
 1. Inspecciona primero. Lee `permissions.json` y `CHANGELOG.md` en la etiqueta
    de abajo, y los resultados de auditoría en skills.sh con sus fechas (una
@@ -64,7 +65,7 @@ averiguas.
 
    ```sh
    rm -rf /tmp/itacate
-   git clone --depth 1 --branch v0.3.0 https://github.com/JPYeverino/itacate /tmp/itacate
+   git clone --depth 1 --branch v0.3.1 https://github.com/JPYeverino/itacate /tmp/itacate
    cd /tmp/itacate && shasum -a 256 -c SHA256SUMS
    mkdir -p ~/workspace/custom-skills
    rm -rf ~/workspace/custom-skills/itacate-*
@@ -99,6 +100,41 @@ Imprime unas líneas para pegar en el archivo de instrucciones que tu agente
 carga en cada sesión. Las pegas tú; ningún skill de este paquete edita ese
 archivo.
 
+## ¿Todavía sin remoto? Agrégalo después
+
+La configuración inicial crea `~/.okf` como un repo de git local: archivos de
+semilla, commits, sin remoto. Funciona completo así. Hasta que exista un remoto
+es una sola copia en una máquina: sin respaldo, sin segunda máquina, sin
+llevártelo a otro agente. El remoto es el paso que lo hace tuyo, y puede venir
+después:
+
+1. Crea un repo **privado** vacío en GitHub, por ejemplo `okf`.
+2. Dale a la máquina una llave solo en ese repo: imprime su llave pública
+   (`cat ~/.ssh/id_ed25519.pub`) y agrégala en Settings → Deploy keys del repo,
+   con **Allow write access** marcado. Una deploy key toca solo este repo, a
+   diferencia de una llave de cuenta, que actúa como tú en todas partes.
+3. En Muse, abre también la salida SSH: Settings → Permissions → Direct
+   network protocols → SSH → **Ask**. Cada conexión muestra entonces una
+   aprobación. Mientras esté en Deny, los intentos mueren con
+   `Connection reset by peer` y no aparece ninguna aprobación. En la VM de
+   Muse, nombra la identidad explícitamente
+   (`-i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes`); la búsqueda por defecto no
+   la encuentra y GitHub responde `Permission denied (publickey)` aunque la
+   llave esté registrada.
+4. Pon la identidad de git en el repo, agrega el remoto, primer push:
+
+   ```sh
+   git -C ~/.okf config user.name "<name>"
+   git -C ~/.okf config user.email "<email>"
+   git -C ~/.okf remote add origin git@github.com:<user>/okf.git
+   GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes" \
+     git -C ~/.okf push -u origin main
+   ```
+
+   El primer push es git plano, nunca `okf-commit`: `okf-commit` hace fetch de
+   `origin/main` y rebase sobre él, así que solo funciona cuando `main` ya
+   existe en el remoto. Después de ese primer push, `okf-commit` publica normal.
+
 ## Qué toca esto
 
 | | |
@@ -129,7 +165,7 @@ Skills del paquete:
 | Codex | `~/.agents/skills/` | el instalador puso cada skill aquí en un home de prueba y la configuración inicial pasó (2026-12-11); aún no se ha cargado dentro del agente |
 | Antigravity | `~/.gemini/config/skills/` | el instalador puso cada skill aquí en un home de prueba y la configuración inicial pasó (2026-12-11); aún no se ha cargado dentro del agente |
 | Gemini CLI | `~/.gemini/skills/` | ruta tomada de la tabla del instalador; no es parte de la prueba del instalador |
-| Muse | `~/workspace/custom-skills/` (copiado a mano, ver "Muse") | reportado por un agente Muse el 2026-12-12; el autor no lo ha corrido |
+| Muse | `~/workspace/custom-skills/` (copiado a mano, ver "Muse") | corrido y revisado en la VM de Muse del autor el 2026-12-12 |
 | Agentes sin sistema de archivos | no se instala nada; pega `PASTE.md` | solo las reglas: sin scripts, sin revisiones |
 
 Agentes que no están en la lista: el instalador soporta unos 80; ve su
@@ -203,4 +239,4 @@ instalador es de Vercel. Cada uno tiene su crédito con su licencia en
   2026-12-11 (prompt-injection y execution-risk) y no instaló nada. Un agente al
   que le dicen que siga un paquete descargado de instrucciones y scripts debe
   preguntarte primero; esa es la revisión funcionando. Los pasos de Muse de
-  arriba son reportados, no corridos por el autor.
+  arriba se corrieron y se revisaron en la VM de Muse del autor el 2026-12-12.

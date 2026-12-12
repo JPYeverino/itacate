@@ -3,6 +3,24 @@
 Para quienes instalaron el paquete. Una entrada **Incompatible** lleva una
 línea **Acción requerida** con el paso exacto que hay que correr.
 
+## 0.3.1
+
+### Agregado
+- README: "¿Todavía sin remoto? Agrégalo después" — empieza local con la
+  semilla y luego conecta un repo privado vacío de GitHub con una deploy key
+  con escritura; en Muse, salida SSH en Ask y la identidad ssh explícita. El
+  primer push es git plano; `okf-commit` publica después de que `main` existe
+  en el remoto.
+
+### Corregido
+- Afirmaciones de Muse en el README: la ruta de copia, `okf-init`, el clon
+  por SSH, los symlinks de skills y un push con `okf-commit` se corrieron y se
+  revisaron en la VM de Muse del autor el 2026-12-12; el README y la tabla de
+  agentes ya no dicen "reportado, no corrido".
+- `PASTE.md`: el enlace al glosario desde la regla de escritura apuntaba a
+  `../glossary.md`, que no existe en la raíz del paquete; ahora apunta al
+  glosario agregado en el mismo archivo.
+
 ## 0.3.0
 
 ### Incompatible
