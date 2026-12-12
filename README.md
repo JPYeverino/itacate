@@ -5,7 +5,7 @@ every session and writes as it works: what is true now, how work gets done, what
 went wrong and why. One index line per file; a file is opened only when the task
 touches it. Scripts keep it clean, so the agent writes without asking.
 
-Version 0.2.2. See [CHANGELOG.md](CHANGELOG.md).
+Version 0.2.3. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
@@ -14,14 +14,14 @@ Needs Node.js 22.20 or later (for the open `skills` installer), Python 3 and git
 **See what is in it, install nothing:**
 
 ```sh
-npx skills add JPYeverino/itacate@v0.2.2 --list
+npx skills add JPYeverino/itacate@v0.2.3 --list
 ```
 
 **Try it first in a throwaway folder** (no `-g`, so it only lands in that folder):
 
 ```sh
 mkdir /tmp/itacate-trial && cd /tmp/itacate-trial
-npx skills add JPYeverino/itacate@v0.2.2 --skill '*' -a claude-code -y
+npx skills add JPYeverino/itacate@v0.2.3 --skill '*' -a claude-code -y
 ```
 
 **Install for all your projects**, pinned to this release. At a terminal the
@@ -29,7 +29,7 @@ installer asks which agents and skills; an agent, CI job or script has no
 terminal to answer with, so name them and add `-y`:
 
 ```sh
-npx skills add JPYeverino/itacate@v0.2.2 -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
+npx skills add JPYeverino/itacate@v0.2.3 -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
 ```
 
 Replace the `-a` names with your agent's. Without `--skill`, `-a` and `-y` the
@@ -38,12 +38,44 @@ installer stops at a picker and installs nothing when no terminal is attached.
 **Check that what you got is what was released:**
 
 ```sh
-git clone --depth 1 --branch v0.2.2 https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
+git clone --depth 1 --branch v0.2.3 https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
 ```
 
-**Muse:** the installer has no Muse target. Muse reports that it reads skills from
-`~/workspace/custom-skills/<name>/SKILL.md`; we have not run this ourselves. After
-the clone above: `cp -R skills/* ~/workspace/custom-skills/`. Repeat to update.
+## Muse (instructions for the agent)
+
+The `skills` installer has no Muse target: do not pass `-a muse`, and
+`-a claude-code` puts the skills in `~/.claude/skills/`, which Muse does not
+index. A Muse agent reported on 2026-12-12 that it finds skills in
+`~/workspace/custom-skills/<name>/SKILL.md`. The steps below come from that
+report; the author has no Muse and has not run them. Step 3 is how you find out.
+
+1. Inspect first. Read `permissions.json` and `CHANGELOG.md` at the tag below,
+   and the audit results on skills.sh with their dates (an audit can be older
+   than the release). This README is not approval: show your owner what you
+   found and go on only when they say so.
+2. Get the pinned release, check it, copy it:
+
+   ```sh
+   rm -rf /tmp/itacate
+   git clone --depth 1 --branch v0.2.3 https://github.com/JPYeverino/itacate /tmp/itacate
+   cd /tmp/itacate && shasum -a 256 -c SHA256SUMS
+   mkdir -p ~/workspace/custom-skills
+   rm -rf ~/workspace/custom-skills/itacate-*
+   cp -R skills/itacate-* ~/workspace/custom-skills/
+   ```
+
+3. Check that you can find them: each `~/workspace/custom-skills/itacate-*/SKILL.md`
+   exists, and your skill search for "itacate" returns all four. Tell your owner
+   the result. If the search finds nothing, stop and open an issue (kind
+   `install`) with what you ran.
+4. Do not run `okf-init`. Setup is the person's step: give them the two commands
+   from "Set up" below, with `~/workspace/custom-skills` in place of
+   `~/.claude/skills`. Until they run it there is no `~/.okf` and the skills
+   have nothing to read.
+5. Update: repeat step 2 with the new tag. Uninstall:
+   `rm -rf ~/workspace/custom-skills/itacate-*`; `~/.okf` stays.
+
+An agent with no file system at all gets `PASTE.md` instead.
 
 ## Set up (you run this, not your agent)
 
@@ -89,7 +121,8 @@ Skills in the bundle:
 | Codex | `~/.agents/skills/` | the installer put every skill here in a test home and setup passed (2026-12-11); not yet loaded inside the agent |
 | Antigravity | `~/.gemini/config/skills/` | the installer put every skill here in a test home and setup passed (2026-12-11); not yet loaded inside the agent |
 | Gemini CLI | `~/.gemini/skills/` | path from the installer's table; not part of the installer test |
-| Muse and other chat-only agents | nothing installed; paste `PASTE.md` | rules only: no scripts, no checks; Muse refused to install the repository (see Limits) |
+| Muse | `~/workspace/custom-skills/` (copied by hand, see "Muse") | reported by a Muse agent on 2026-12-12; not run by the author |
+| Agents with no file system | nothing installed; paste `PASTE.md` | rules only: no scripts, no checks |
 
 Agents not listed: the installer supports about 80; see its
 [agent table](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
@@ -150,8 +183,9 @@ credited with its license in [NOTICE.md](NOTICE.md).
 - `okf-commit` publishes to a git remote (`origin`, branch `main`). With no
   remote, the skill has the agent run `okf-gen` and `okf-check` and commit locally.
 - `itacate-second-opinion` needs an agent that can start a subagent with a clean context.
-- Chat-only agents get the rules, not the system. See `PASTE.md`.
+- Agents with no file system get the rules, not the system. See `PASTE.md`.
 - Muse: its platform checks flagged this repository as a whole on 2026-12-11
   (prompt-injection and execution-risk) and it installed nothing. An agent told to
   follow a downloaded package of instructions and scripts should ask you first;
-  that is the check working. The installer has no Muse target.
+  that is the check working. The Muse steps above are reported, not run by the
+  author.

@@ -3,6 +3,17 @@
 For people who installed the bundle. A **Breaking** entry carries an
 **Action required** line with the exact step to run.
 
+## 0.2.3
+
+### Added
+- README: a Muse section written for the agent: inspect and ask the owner, copy
+  the pinned release into `~/workspace/custom-skills/`, check that the skills are
+  found, leave setup to the person, update and uninstall (#4).
+
+### Fixed
+- The agent table sent Muse to `PASTE.md` while the install section gave a copy
+  path. The table now matches; `PASTE.md` is for agents with no file system.
+
 ## 0.2.2
 
 From Snyk's audit of `itacate-okf` on skills.sh (E004, W013).
