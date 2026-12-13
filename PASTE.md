@@ -1,4 +1,4 @@
-# OKF, for an agent with no skills folder (v0.3.3)
+# OKF, for an agent with no skills folder (v0.4.0)
 
 Paste this whole file into a chat with your agent and say: "Remember these rules
 and follow them whenever you write notes for me."
@@ -22,6 +22,14 @@ it opens a file only when the task touches it.
 OKF states what is true now. Agents write it without asking; the operator owns it.
 After every write, tell the operator in one line: `OKF: <action> <path> — <what>`.
 Types are defined in the glossary below.
+
+## When
+
+- Write as the work produces knowledge, without being asked: a procedure done for the first time, the fix for a symptom, a decision that weighed alternatives, a fact about what exists.
+- Before the last reply of a task → ask what it taught that the next session would need.
+- Clearly worth keeping → write it, then the one line above. Unsure → propose it in one line (`OKF: save <what> as a <type>?`) instead of staying silent.
+- Never keep reusable knowledge only in the agent's own memory or workspace; OKF is where the next agent looks.
+- The owner says no → don't propose it again in that session.
 
 ## Files
 

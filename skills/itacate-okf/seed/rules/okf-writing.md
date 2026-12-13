@@ -12,6 +12,14 @@ OKF states what is true now. Agents write it without asking; the operator owns i
 After every write, tell the operator in one line: `OKF: <action> <path> — <what>`.
 Types are defined in [glossary](../glossary.md).
 
+## When
+
+- Write as the work produces knowledge, without being asked: a procedure done for the first time, the fix for a symptom, a decision that weighed alternatives, a fact about what exists.
+- Before the last reply of a task → ask what it taught that the next session would need.
+- Clearly worth keeping → write it, then the one line above. Unsure → propose it in one line (`OKF: save <what> as a <type>?`) instead of staying silent.
+- Never keep reusable knowledge only in the agent's own memory or workspace; OKF is where the next agent looks.
+- The owner says no → don't propose it again in that session.
+
 ## Files
 
 - If something exists and can be named → it gets its own file, one concept per file.

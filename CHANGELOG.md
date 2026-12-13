@@ -3,6 +3,22 @@
 For people who installed the bundle. A **Breaking** entry carries an
 **Action required** line with the exact step to run.
 
+## 0.4.0
+
+### Added
+- The writing rules gain a **When** section: agents write OKF as the work
+  produces knowledge, without being asked, and propose in one line when
+  unsure, instead of keeping it in their own memory or workspace. The
+  itacate-okf skill also triggers when a task produced something the next
+  session would need.
+
+**Action required:** run `scripts/okf-init` (it updates
+`~/.okf/rules/okf-writing.md` if you haven't edited it; if you have, it
+says so and you copy the «When» section by hand). In your agent's
+instruction file, replace "agents write it, following" with "agents write
+it as they work, without being asked, following". Muse and other agents
+without a skills folder: paste the new `PASTE.md` again.
+
 ## 0.3.3
 
 ### Fixed

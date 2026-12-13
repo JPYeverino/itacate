@@ -1,12 +1,13 @@
 ---
 name: itacate-okf
-description: How to read and write OKF, a typed markdown memory in ~/.okf (and okf/ in each project). Use before the first write to any okf/ folder in a session, when the user asks about OKF or agent memory that persists across sessions, or when ~/.okf is missing and the user needs the setup command.
+description: How to read and write OKF, a typed markdown memory in ~/.okf (and okf/ in each project). Use before the first write to any okf/ folder in a session, when the user asks about OKF or agent memory that persists across sessions, when a task produced something the next session would need (a procedure done for the first time, a fix, a decision) so it gets written or proposed instead of kept in the agent's own memory, or when ~/.okf is missing and the user needs the setup command.
 ---
 
 # itacate-okf
 
 OKF states what is true now: how work gets done, what exists, what went wrong
-and why. The user owns it; agents keep it current as they work. One concept per
+and why. The user owns it; agents keep it current as they work, without waiting to be asked
+(when: the «When» section of the writing rules). One concept per
 file, each with a `type`, each listed in an index by one line. A session reads
 the index and opens a file only when the task touches it.
 
