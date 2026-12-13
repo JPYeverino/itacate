@@ -3,6 +3,22 @@
 Para quienes instalaron el paquete. Una entrada **Incompatible** lleva una
 línea **Acción requerida** con el paso exacto que hay que correr.
 
+## 0.4.0
+
+### Agregado
+- Las reglas de escritura ganan una sección **Cuándo**: los agentes escriben
+  OKF a medida que el trabajo produce conocimiento, sin que se lo pidan, y lo
+  proponen en una línea cuando dudan, en vez de guardarlo en su propia
+  memoria o espacio de trabajo. El skill itacate-okf también se activa cuando
+  una tarea produjo algo que la próxima sesión necesitaría.
+
+**Acción requerida:** corre `scripts/okf-init` (actualiza
+`~/.okf/rules/okf-writing.md` si no lo editaste; si lo editaste, te avisa y
+copias la sección «Cuándo» a mano). En el archivo de instrucciones de tu
+agente, cambia "los agentes lo escriben, siguiendo" por "los agentes lo
+escriben mientras trabajan, sin que se lo pida, siguiendo". Muse y otros
+agentes sin carpeta de skills: vuelve a pegar el nuevo `PASTE.md`.
+
 ## 0.3.3
 
 ### Corregido

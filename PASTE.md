@@ -1,4 +1,4 @@
-# OKF, para un agente sin carpeta de skills (v0.3.3)
+# OKF, para un agente sin carpeta de skills (v0.4.0)
 
 Pega este archivo completo en un chat con tu agente y di: "Recuerda estas reglas
 y síguelas cada vez que escribas notas para mí."
@@ -24,6 +24,14 @@ toca.
 OKF dice lo que es cierto ahora. Los agentes lo escriben sin preguntar; el operador es su dueño.
 Después de cada escritura, avisa al operador en una línea: `OKF: <action> <path> — <what>`.
 Los tipos se definen en el glosario de abajo.
+
+## Cuándo
+
+- Escribe a medida que el trabajo produce conocimiento, sin que te lo pidan: un procedimiento hecho por primera vez, el arreglo de un síntoma, una decisión que pesó alternativas, un hecho sobre lo que existe.
+- Antes de la última respuesta de una tarea → pregúntate qué enseñó que la próxima sesión necesitaría.
+- Claramente vale la pena → escríbelo y luego la línea de arriba. Si dudas → propónlo en una línea (`OKF: ¿guardo <qué> como <type>?`) en vez de quedarte callado.
+- Nunca guardes conocimiento reutilizable solo en la memoria o el espacio de trabajo del propio agente; OKF es donde busca el siguiente agente.
+- Si el operador dice que no → no lo vuelvas a proponer en esa sesión.
 
 ## Archivos
 

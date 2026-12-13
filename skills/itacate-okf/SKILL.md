@@ -1,13 +1,14 @@
 ---
 name: itacate-okf
-description: Cómo leer y escribir OKF, una memoria tipada en markdown en ~/.okf (y okf/ en cada proyecto). Úsalo antes de la primera escritura a cualquier carpeta okf/ en una sesión, cuando el usuario pregunte por OKF o por memoria de agente que persiste entre sesiones, o cuando falte ~/.okf y el usuario necesite el comando de configuración inicial.
+description: Cómo leer y escribir OKF, una memoria tipada en markdown en ~/.okf (y okf/ en cada proyecto). Úsalo antes de la primera escritura a cualquier carpeta okf/ en una sesión, cuando el usuario pregunte por OKF o por memoria de agente que persiste entre sesiones, cuando una tarea produjo algo que la próxima sesión necesitaría (un procedimiento hecho por primera vez, un arreglo, una decisión) para escribirlo o proponerlo en vez de guardarlo en la memoria del propio agente, o cuando falte ~/.okf y el usuario necesite el comando de configuración inicial.
 ---
 
 # itacate-okf
 
 OKF dice lo que es cierto ahora: cómo se hace el trabajo, qué existe, qué salió
 mal y por qué. El usuario es su dueño; los agentes lo mantienen al día mientras
-trabajan. Un concepto por archivo, cada uno con un `type`, cada uno listado en
+trabajan, sin esperar a que se lo pidan (cuándo: la sección «Cuándo» de las
+reglas de escritura). Un concepto por archivo, cada uno con un `type`, cada uno listado en
 un índice con una línea. Una sesión lee el índice y abre un archivo solo cuando
 la tarea lo toca.
 

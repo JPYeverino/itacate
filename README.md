@@ -6,7 +6,7 @@ trabajo, qué salió mal y por qué. Una línea de índice por archivo; un archi
 abre solo cuando la tarea lo toca. Unos scripts la mantienen limpia, así que el
 agente escribe sin preguntar.
 
-Versión 0.3.3. Ve [CHANGELOG.md](CHANGELOG.md).
+Versión 0.4.0. Ve [CHANGELOG.md](CHANGELOG.md).
 
 Esta es la edición en español, la principal. English: [README.en.md](README.en.md).
 
@@ -50,14 +50,14 @@ Python 3 y git.
 **Ve qué trae, sin instalar nada:**
 
 ```sh
-npx skills add JPYeverino/itacate@v0.3.3 --list
+npx skills add JPYeverino/itacate@v0.4.0 --list
 ```
 
 **Pruébalo primero en una carpeta desechable** (sin `-g`, así que solo cae en esa carpeta):
 
 ```sh
 mkdir /tmp/itacate-trial && cd /tmp/itacate-trial
-npx skills add JPYeverino/itacate@v0.3.3 --skill '*' -a claude-code -y
+npx skills add JPYeverino/itacate@v0.4.0 --skill '*' -a claude-code -y
 ```
 
 **Instala para todos tus proyectos**, fijado a esta versión. En una terminal el
@@ -65,7 +65,7 @@ instalador pregunta qué agentes y qué skills; un agente, un job de CI o un scr
 no tiene terminal con la cual responder, así que nómbralos y agrega `-y`:
 
 ```sh
-npx skills add JPYeverino/itacate@v0.3.3 -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
+npx skills add JPYeverino/itacate@v0.4.0 -g --skill '*' -a claude-code -a grok -a codex -a antigravity -y
 ```
 
 Cambia los nombres de `-a` por los de tu agente. Sin `--skill`, `-a` y `-y` el
@@ -75,7 +75,7 @@ conectada.
 **Revisa que lo que recibiste es lo que se publicó:**
 
 ```sh
-git clone --depth 1 --branch v0.3.3 https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
+git clone --depth 1 --branch v0.4.0 https://github.com/JPYeverino/itacate && cd itacate && shasum -a 256 -c SHA256SUMS
 ```
 
 ## Muse (instrucciones para el agente)
@@ -97,7 +97,7 @@ El paso 3 es como lo confirmas en el tuyo.
 
    ```sh
    rm -rf /tmp/itacate
-   git clone --depth 1 --branch v0.3.3 https://github.com/JPYeverino/itacate /tmp/itacate
+   git clone --depth 1 --branch v0.4.0 https://github.com/JPYeverino/itacate /tmp/itacate
    cd /tmp/itacate && shasum -a 256 -c SHA256SUMS
    mkdir -p ~/workspace/custom-skills
    rm -rf ~/workspace/custom-skills/itacate-*
